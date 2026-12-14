@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Numberblocks Fly" />
   <meta name="theme-color" content="#7ec8ff" />
-  <title>Numberblocks Flying Simulator: 1,000 → 1,000,000</title>
+  <title>Numberblocks Flying Simulator: Levels 1–10</title>
   <script>
-    // Generate crisp 180x180 & 512x512 iPhone Home Screen App Icons + Web App Manifest
+    // Dynamically generate 180x180 & 512x512 iPhone Home Screen App Icons + Web App Manifest
     (function setupNativeAppIconAndManifest() {
       function renderAppIcon(size) {
         const c = document.createElement('canvas');
@@ -18,7 +18,6 @@
         c.height = size;
         const ctx = c.getContext('2d');
 
-        // Minecraft sky-blue gradient background
         const sky = ctx.createLinearGradient(0, 0, 0, size);
         sky.addColorStop(0, '#5bb5ff');
         sky.addColorStop(0.68, '#9fd8ff');
@@ -26,12 +25,10 @@
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, size, size);
 
-        // Blocky white Minecraft clouds
         ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
         ctx.fillRect(size * 0.08, size * 0.12, size * 0.28, size * 0.07);
         ctx.fillRect(size * 0.64, size * 0.08, size * 0.26, size * 0.06);
 
-        // Blocky Minecraft grass & dirt horizon strip at bottom
         const groundY = size * 0.72;
         ctx.fillStyle = '#74c947';
         ctx.fillRect(0, groundY, size, size * 0.1);
@@ -42,20 +39,16 @@
         ctx.fillStyle = '#8b6343';
         ctx.fillRect(0, groundY + size * 0.1, size, size * 0.18);
 
-        // Iconic Red Numberblock Cube centered
         const cubeSize = size * 0.62;
         const cx = (size - cubeSize) / 2;
         const cy = size * 0.16;
 
-        // Subtle drop shadow
         ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
         ctx.fillRect(cx + size * 0.025, cy + size * 0.035, cubeSize, cubeSize);
 
-        // Main red block
-        ctx.fillStyle = '#f24438';
+        ctx.fillStyle = '#E52B20';
         ctx.fillRect(cx, cy, cubeSize, cubeSize);
 
-        // Beveled 3D block highlight & shadow edges
         const bevel = Math.max(3, size * 0.028);
         ctx.fillStyle = '#ff7266';
         ctx.fillRect(cx, cy, cubeSize, bevel);
@@ -64,7 +57,6 @@
         ctx.fillRect(cx, cy + cubeSize - bevel, cubeSize, bevel);
         ctx.fillRect(cx + cubeSize - bevel, cy, bevel, cubeSize);
 
-        // Iconic One-Eye border
         const midX = size * 0.5;
         const eyeY = cy + cubeSize * 0.4;
         ctx.beginPath();
@@ -72,25 +64,21 @@
         ctx.fillStyle = '#732920';
         ctx.fill();
 
-        // White sclera
         ctx.beginPath();
         ctx.ellipse(midX, eyeY, cubeSize * 0.165, cubeSize * 0.195, 0, 0, Math.PI * 2);
         ctx.fillStyle = '#ffffff';
         ctx.fill();
 
-        // Black pupil
         ctx.beginPath();
         ctx.ellipse(midX + cubeSize * 0.012, eyeY + cubeSize * 0.012, cubeSize * 0.072, cubeSize * 0.088, 0, 0, Math.PI * 2);
         ctx.fillStyle = '#1e1e1e';
         ctx.fill();
 
-        // Eye shine
         ctx.beginPath();
         ctx.arc(midX + cubeSize * 0.042, eyeY - cubeSize * 0.026, cubeSize * 0.024, 0, Math.PI * 2);
         ctx.fillStyle = '#ffffff';
         ctx.fill();
 
-        // Smiling mouth
         const mTop = cy + cubeSize * 0.69;
         ctx.beginPath();
         ctx.moveTo(midX - cubeSize * 0.16, mTop);
@@ -99,16 +87,6 @@
         ctx.quadraticCurveTo(midX - cubeSize * 0.14, mTop + cubeSize * 0.18, midX - cubeSize * 0.16, mTop);
         ctx.closePath();
         ctx.fillStyle = '#732920';
-        ctx.fill();
-
-        // Inner mouth + teeth
-        ctx.beginPath();
-        ctx.moveTo(midX - cubeSize * 0.115, mTop + cubeSize * 0.035);
-        ctx.quadraticCurveTo(midX, mTop + cubeSize * 0.06, midX + cubeSize * 0.115, mTop + cubeSize * 0.035);
-        ctx.quadraticCurveTo(midX + cubeSize * 0.095, mTop + cubeSize * 0.135, midX, mTop + cubeSize * 0.135);
-        ctx.quadraticCurveTo(midX - cubeSize * 0.095, mTop + cubeSize * 0.135, midX - cubeSize * 0.115, mTop + cubeSize * 0.035);
-        ctx.closePath();
-        ctx.fillStyle = '#3b1511';
         ctx.fill();
 
         ctx.fillStyle = '#ffffff';
@@ -134,7 +112,7 @@
         document.head.appendChild(favLink);
 
         const manifest = {
-          name: 'Numberblocks Fly 3D',
+          name: 'Numberblocks Fly 1-10',
           short_name: 'Numberblocks',
           start_url: '.',
           display: 'standalone',
@@ -185,23 +163,25 @@
       touch-action: none;
     }
 
-    /* Minecraft-style Crosshair */
+    /* Crosshair with target lock highlight */
     #crosshair {
       position: fixed;
       top: 50%;
       left: 50%;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       transform: translate(-50%, -50%);
       pointer-events: none;
       z-index: 10;
       opacity: 0.85;
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
     #crosshair::before, #crosshair::after {
       content: '';
       position: absolute;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 0 2px rgba(0, 0, 0, 0.85);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.85);
+      transition: background 0.12s ease, box-shadow 0.12s ease;
     }
     #crosshair::before {
       top: 50%;
@@ -216,6 +196,14 @@
       height: 100%;
       width: 2px;
       transform: translateX(-50%);
+    }
+    #crosshair.locked {
+      transform: translate(-50%, -50%) scale(1.38);
+      opacity: 1;
+    }
+    #crosshair.locked::before, #crosshair.locked::after {
+      background: #facc15;
+      box-shadow: 0 0 8px #ef4444;
     }
 
     /* Top HUD Bar */
@@ -233,41 +221,50 @@
     }
 
     .hud-panel {
-      background: rgba(15, 23, 42, 0.56);
+      background: rgba(15, 23, 42, 0.62);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
       padding: 8px 12px;
       color: #fff;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
       pointer-events: auto;
     }
 
     #stats-panel {
-      min-width: 155px;
+      min-width: 168px;
+      max-width: 52vw;
     }
     .stage-label {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       color: #93c5fd;
-      font-weight: 700;
+      font-weight: 800;
     }
     .stage-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 900;
-      color: #ff5744;
+      color: #fde047;
       text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
       line-height: 1.15;
     }
     .stats-row {
       display: flex;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-top: 4px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: #e2e8f0;
+    }
+    .objective-toast {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #86efac;
+      line-height: 1.25;
     }
 
     #actions-panel {
@@ -275,11 +272,11 @@
       flex-wrap: wrap;
       justify-content: flex-end;
       gap: 6px;
-      max-width: 58%;
+      max-width: 46vw;
     }
 
     .hud-btn {
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(15, 23, 42, 0.66);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 2px solid rgba(255, 255, 255, 0.26);
@@ -287,7 +284,7 @@
       color: #fff;
       font-size: 12px;
       font-weight: 800;
-      padding: 8px 10px;
+      padding: 7px 10px;
       cursor: pointer;
       pointer-events: auto;
       box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
@@ -298,51 +295,77 @@
       transform: translateY(2px);
     }
     .hud-btn.active {
-      background: rgba(239, 65, 45, 0.85);
+      background: rgba(239, 65, 45, 0.88);
       border-color: #fecaca;
     }
     .hud-btn.green {
-      background: rgba(22, 163, 74, 0.78);
+      background: rgba(22, 163, 74, 0.82);
       border-color: #bbf7d0;
     }
 
     /* Center Stage Banner */
     #banner {
       position: fixed;
-      top: max(76px, calc(env(safe-area-inset-top) + 66px));
+      top: max(92px, calc(env(safe-area-inset-top) + 84px));
       left: 50%;
-      transform: translateX(-50%) scale(0.92);
-      background: linear-gradient(135deg, rgba(239, 65, 45, 0.94), rgba(185, 28, 28, 0.94));
+      transform: translateX(-50%) scale(0.9);
+      background: linear-gradient(135deg, rgba(239, 65, 45, 0.95), rgba(185, 28, 28, 0.95));
       border: 3px solid #fff;
       border-radius: 16px;
       padding: 10px 22px;
       color: #fff;
       text-align: center;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
       z-index: 25;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       max-width: 90vw;
     }
     #banner.show {
       opacity: 1;
       transform: translateX(-50%) scale(1);
     }
+    #banner.clear-style {
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.95), rgba(21, 128, 61, 0.95));
+    }
     #banner-title {
       font-size: 20px;
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
     }
     #banner-sub {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: #fef08a;
       margin-top: 2px;
     }
 
-    /* Touch Controls Container (Minecraft Bedrock Style) */
+    /* Floating +100 Score Popups */
+    #score-popups {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 22;
+      overflow: hidden;
+    }
+    .pop-score {
+      position: absolute;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 2px 0 #b91c1c, 0 0 10px rgba(0,0,0,0.6);
+      transform: translate(-50%, -50%);
+      animation: floatUpFade 0.85s ease-out forwards;
+    }
+    @keyframes floatUpFade {
+      0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+      25%  { opacity: 1; transform: translate(-50%, -85%) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -180%) scale(0.95); }
+    }
+
+    /* Touch Controls Container */
     #touch-controls {
       position: fixed;
       inset: 0;
@@ -350,13 +373,13 @@
       z-index: 15;
     }
 
-    /* Bottom-Left D-Pad */
+    /* Bottom-Left Minecraft D-Pad */
     #dpad-container {
       position: fixed;
       bottom: max(18px, env(safe-area-inset-bottom));
       left: max(16px, env(safe-area-inset-left));
-      width: 168px;
-      height: 168px;
+      width: 164px;
+      height: 164px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
@@ -380,7 +403,7 @@
       text-shadow: 0 2px 3px rgba(0, 0, 0, 0.65);
       box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.2);
       transition: background 0.08s ease, transform 0.08s ease;
-      pointer-events: none; /* Handled by container for smooth thumb sliding */
+      pointer-events: none;
     }
     .mc-pad-btn.pressed {
       background: rgba(255, 255, 255, 0.58);
@@ -389,25 +412,25 @@
       transform: scale(0.91);
     }
     #btn-dpad-center {
-      background: rgba(239, 65, 45, 0.38);
+      background: rgba(239, 65, 45, 0.42);
       border-color: rgba(255, 220, 220, 0.65);
       font-size: 16px;
       pointer-events: auto;
     }
     #btn-dpad-center.active {
-      background: rgba(250, 204, 21, 0.78);
+      background: rgba(250, 204, 21, 0.85);
       color: #1e293b;
       text-shadow: none;
     }
 
-    /* Bottom-Right Creative Flight Controls */
+    /* Bottom-Right Flight + Shoot Controls */
     #flight-controls {
       position: fixed;
       bottom: max(18px, env(safe-area-inset-bottom));
       right: max(16px, env(safe-area-inset-right));
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-end;
       gap: 10px;
       pointer-events: none;
     }
@@ -438,6 +461,7 @@
       box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.25);
       pointer-events: auto;
       touch-action: none;
+      cursor: pointer;
     }
     .fly-btn span {
       font-size: 9px;
@@ -452,17 +476,32 @@
       transform: scale(0.91);
     }
     #btn-boost {
-      background: rgba(234, 179, 8, 0.36);
-      border-color: rgba(254, 240, 138, 0.7);
+      background: rgba(234, 179, 8, 0.38);
+      border-color: rgba(254, 240, 138, 0.72);
     }
     #btn-boost.active, #btn-boost.pressed {
-      background: rgba(250, 204, 21, 0.85);
+      background: rgba(250, 204, 21, 0.88);
+      color: #1e293b;
+      text-shadow: none;
+    }
+    #btn-shoot {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.92), rgba(220, 38, 38, 0.92));
+      border: 3px solid #fef08a;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.55), inset 0 -3px 0 rgba(0,0,0,0.28);
+      font-size: 24px;
+    }
+    #btn-shoot.pressed {
+      transform: scale(0.88);
+      background: linear-gradient(135deg, #fde047, #f97316);
       color: #1e293b;
       text-shadow: none;
     }
 
-    /* Start / Title Overlay */
-    #start-overlay {
+    /* Modals (Start, Level Picker, Victory) */
+    .modal-overlay {
       position: fixed;
       inset: 0;
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.88));
@@ -471,32 +510,34 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       z-index: 50;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.3s ease;
     }
-    #start-overlay.hidden {
+    .modal-overlay.hidden {
       opacity: 0;
       pointer-events: none;
     }
 
-    .start-card {
+    .modal-card {
       background: linear-gradient(180deg, #1e293b, #0f172a);
       border: 3px solid rgba(255, 255, 255, 0.24);
       border-radius: 22px;
-      padding: 24px 22px;
+      padding: 22px 20px;
       max-width: 460px;
       width: 100%;
       color: #fff;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      max-height: 92dvh;
+      overflow-y: auto;
     }
 
     .nb-icon {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 12px;
-      background: #ef412d;
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 10px;
+      background: #E52B20;
       border: 3px solid #ff7a6b;
       border-radius: 12px;
       display: flex;
@@ -504,11 +545,10 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 6px 0 #991b1b, 0 10px 20px rgba(0, 0, 0, 0.4);
-      position: relative;
     }
     .nb-eye {
-      width: 26px;
-      height: 28px;
+      width: 24px;
+      height: 26px;
       background: #fff;
       border: 4px solid #6b241c;
       border-radius: 50%;
@@ -517,44 +557,21 @@
       justify-content: center;
     }
     .nb-pupil {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       background: #1a1a1a;
-      border-radius: 50%;
-      position: relative;
-    }
-    .nb-pupil::after {
-      content: '';
-      position: absolute;
-      top: 1px;
-      right: 1px;
-      width: 3px;
-      height: 3px;
-      background: #fff;
       border-radius: 50%;
     }
     .nb-mouth {
-      width: 20px;
-      height: 9px;
+      width: 18px;
+      height: 8px;
       background: #6b241c;
       border-radius: 2px 2px 10px 10px;
       margin-top: 3px;
-      position: relative;
-      overflow: hidden;
-    }
-    .nb-mouth::before {
-      content: '';
-      position: absolute;
-      top: 1px;
-      left: 3px;
-      right: 3px;
-      height: 3px;
-      background: #fff;
-      border-radius: 1px;
     }
 
     .start-title {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 900;
       letter-spacing: 0.4px;
       line-height: 1.15;
@@ -562,11 +579,11 @@
       text-shadow: 0 3px 0 #b91c1c;
     }
     .start-subtitle {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: #fde047;
-      margin-top: 6px;
-      margin-bottom: 16px;
+      margin-top: 5px;
+      margin-bottom: 14px;
     }
 
     .controls-grid {
@@ -574,7 +591,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       text-align: left;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .control-box {
       background: rgba(255, 255, 255, 0.07);
@@ -593,30 +610,63 @@
       text-transform: uppercase;
     }
 
-    #btn-play {
+    .primary-btn {
       width: 100%;
-      padding: 15px 20px;
+      padding: 14px 18px;
       border: none;
       border-radius: 14px;
       background: linear-gradient(180deg, #22c55e, #15803d);
       color: #fff;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       cursor: pointer;
       box-shadow: 0 5px 0 #14532d, 0 10px 24px rgba(22, 163, 74, 0.45);
       transition: transform 0.08s ease;
     }
-    #btn-play:active {
+    .primary-btn:active {
       transform: translateY(3px);
       box-shadow: 0 2px 0 #14532d;
     }
+    .secondary-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid rgba(255,255,255,0.28);
+      border-radius: 14px;
+      background: rgba(51, 65, 85, 0.8);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+    }
 
-    /* Compact adjustments for small/landscape phones */
+    /* Level Picker Grid */
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+    .lvl-pick-btn {
+      padding: 12px 4px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      text-shadow: 0 2px 2px rgba(0,0,0,0.6);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.35);
+    }
+    .lvl-pick-btn:active {
+      transform: translateY(2px);
+    }
+
     @media (max-height: 460px) {
       #dpad-container {
-        width: 138px;
-        height: 138px;
+        width: 136px;
+        height: 136px;
         bottom: max(10px, env(safe-area-inset-bottom));
       }
       .fly-btn {
@@ -624,48 +674,49 @@
         height: 52px;
         font-size: 18px;
       }
-      .start-card {
-        padding: 14px 18px;
+      #btn-shoot {
+        width: 58px;
+        height: 58px;
+        font-size: 20px;
       }
-      .nb-icon {
-        display: none;
-      }
+      .nb-icon { display: none; }
     }
   </style>
 </head>
 <body>
   <canvas id="game-canvas"></canvas>
   <div id="crosshair"></div>
+  <div id="score-popups"></div>
 
   <!-- Top HUD -->
   <div id="hud-top">
     <div id="stats-panel" class="hud-panel">
-      <div class="stage-label" id="hud-stage-label">STAGE 1 • APPROACHING</div>
-      <div class="stage-title" id="hud-stage-title">Numberblock 1,000</div>
+      <div class="stage-label" id="hud-level-label">LVL 1/10 • #1</div>
+      <div class="stage-title" id="hud-stage-title">Numberblock 1</div>
       <div class="stats-row">
-        <span>Y: <b id="hud-alt">14</b></span>
-        <span>SPD: <b id="hud-spd">0</b></span>
-        <span>DIST: <b id="hud-dist">45m</b></span>
+        <span>⭐ <b id="hud-score">0</b></span>
+        <span>🎈 <b id="hud-balloons">0</b></span>
+        <span>DIST: <b id="hud-dist">40m</b></span>
       </div>
+      <div class="objective-toast" id="hud-objective">Fly close to Numberblock 1!</div>
     </div>
 
     <div id="actions-panel">
       <button class="hud-btn" id="btn-fullscreen" title="Toggle Fullscreen">⛶</button>
       <button class="hud-btn" id="btn-sound" title="Toggle Sound">🔊 Sound</button>
-      <button class="hud-btn" id="btn-ghost" title="Toggle Ghost / No-Clip Mode">🧱 Solid</button>
-      <button class="hud-btn" id="btn-split" title="Split or Collapse Cubes">💥 Split</button>
-      <button class="hud-btn green" id="btn-tp-1k">TP 1,000</button>
-      <button class="hud-btn green" id="btn-tp-1m">TP 1,000,000</button>
+      <button class="hud-btn" id="btn-ghost" title="Toggle Ghost / Solid Mode">🧱 Solid</button>
+      <button class="hud-btn" id="btn-split" title="Split or Reset Current Block">💥 Split</button>
+      <button class="hud-btn green" id="btn-levels" title="Jump to Level 1-10">🔢 Levels</button>
     </div>
   </div>
 
   <!-- Center Notification Banner -->
   <div id="banner">
-    <div id="banner-title">NUMBERBLOCK 1,000</div>
-    <div id="banner-sub">Fly straight through the red cube tunnels!</div>
+    <div id="banner-title">LEVEL 1 • NUMBERBLOCK 1</div>
+    <div id="banner-sub">Fly close to break it into a 3D cube maze!</div>
   </div>
 
-  <!-- iPhone / Touch Controls (Minecraft Bedrock Style) -->
+  <!-- iPhone / Touch Controls -->
   <div id="touch-controls">
     <div id="dpad-container">
       <div></div>
@@ -680,7 +731,10 @@
     </div>
 
     <div id="flight-controls">
-      <button class="fly-btn" id="btn-fly-up">▲<span>Up</span></button>
+      <div class="flight-row">
+        <button class="fly-btn" id="btn-shoot" title="Shoot Balloons">🎯<span>Shoot</span></button>
+        <button class="fly-btn" id="btn-fly-up">▲<span>Up</span></button>
+      </div>
       <div class="flight-row">
         <button class="fly-btn" id="btn-boost">⚡<span>Boost</span></button>
         <button class="fly-btn" id="btn-fly-down">▼<span>Down</span></button>
@@ -689,31 +743,55 @@
   </div>
 
   <!-- Start Screen Overlay -->
-  <div id="start-overlay">
-    <div class="start-card">
+  <div id="start-overlay" class="modal-overlay">
+    <div class="modal-card">
       <div class="nb-icon">
         <div class="nb-eye"><div class="nb-pupil"></div></div>
         <div class="nb-mouth"></div>
       </div>
       <div class="start-title">NUMBERBLOCKS FLYING SIMULATOR</div>
-      <div class="start-subtitle">1,000 → 1,000,000 IN MINECRAFT</div>
+      <div class="start-subtitle">LEVELS 1 TO 10 + BALLOON BLASTER</div>
       <div class="controls-grid">
         <div class="control-box">
           <strong>📱 iPhone / Touch</strong>
           • Left D-Pad: Fly &amp; Strafe<br />
-          • Right ▲ / ▼: Fly Up / Down<br />
-          • ⚡ Button: Speed Boost<br />
+          • Right ▲ / ▼: Up / Down<br />
+          • 🎯 Button: Shoot Balloons<br />
           • Drag Screen: Look Around
         </div>
         <div class="control-box">
           <strong>💻 Desktop / Keyboard</strong>
           • W A S D: Fly &amp; Strafe<br />
-          • Space / Shift: Up / Down<br />
-          • E or 2×W: Speed Boost<br />
-          • Click / Drag: Look Around
+          • Space/Q &amp; Shift: Up/Down<br />
+          • Click or X: Shoot Balloons<br />
+          • E or F: Speed Boost
         </div>
       </div>
-      <button id="btn-play">▶ START FLYING</button>
+      <button id="btn-play" class="primary-btn">▶ START LEVEL 1</button>
+    </div>
+  </div>
+
+  <!-- Level Picker Modal -->
+  <div id="levels-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="start-title" style="font-size:20px;">SELECT NUMBERBLOCK LEVEL</div>
+      <div class="start-subtitle" style="margin-bottom:8px;">Jump to any character from 1 to 10</div>
+      <div class="level-grid" id="level-grid"></div>
+      <button id="btn-close-levels" class="secondary-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Victory Celebration Modal -->
+  <div id="victory-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="start-title" style="color:#fde047;">🎉 ALL 10 LEVELS COMPLETE! 🎉</div>
+      <div class="start-subtitle">You flew through Numberblocks 1 to 10!</div>
+      <div style="background:rgba(255,255,255,0.08);border-radius:14px;padding:14px;margin-bottom:16px;font-size:16px;font-weight:800;">
+        <div>⭐ Final Score: <span id="vic-score" style="color:#fde047;">0</span></div>
+        <div style="margin-top:6px;">🎈 Balloons Popped: <span id="vic-balloons" style="color:#86efac;">0</span></div>
+      </div>
+      <button id="btn-play-again" class="primary-btn">🔄 PLAY AGAIN (LEVEL 1)</button>
+      <button id="btn-free-fly" class="secondary-btn">✨ KEEP FREE-FLYING</button>
     </div>
   </div>
 
@@ -732,9 +810,7 @@
       init() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) {
-            this.ctx = new AudioCtx();
-          }
+          if (AudioCtx) this.ctx = new AudioCtx();
         }
         if (this.ctx && this.ctx.state === 'suspended') {
           this.ctx.resume();
@@ -744,71 +820,56 @@
 
       toggle() {
         this.enabled = !this.enabled;
-        if (this.enabled) {
-          this.init();
-        }
+        if (this.enabled) this.init();
         return this.enabled;
       }
 
-      // Upbeat pulsing electronic synth loop inspired by the video
       startMusic() {
         if (this.musicTimer || !this.ctx) return;
         const bassNotes = [130.81, 130.81, 164.81, 196.00, 146.83, 146.83, 196.00, 220.00];
         const arpNotes  = [523.25, 659.25, 783.99, 1046.5, 587.33, 739.99, 880.00, 1174.66];
-
         this.musicTimer = setInterval(() => {
           if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
           const now = this.ctx.currentTime;
 
-          // Pulsing synth bass
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
-          osc.type = 'sawtooth';
+          osc.type = 'triangle';
           osc.frequency.setValueAtTime(bassNotes[this.step % bassNotes.length], now);
-
-          const filter = this.ctx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(420, now);
-
-          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.setValueAtTime(0.045, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
-
-          osc.connect(filter);
-          filter.connect(gain);
+          osc.connect(gain);
           gain.connect(this.ctx.destination);
           osc.start(now);
           osc.stop(now + 0.2);
 
-          // Light energetic arpeggio on alternating beats
           if (this.step % 2 === 0) {
             const aOsc = this.ctx.createOscillator();
             const aGain = this.ctx.createGain();
-            aOsc.type = 'triangle';
+            aOsc.type = 'sine';
             aOsc.frequency.setValueAtTime(arpNotes[(this.step >> 1) % arpNotes.length], now);
-            aGain.gain.setValueAtTime(0.028, now);
+            aGain.gain.setValueAtTime(0.022, now);
             aGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
             aOsc.connect(aGain);
             aGain.connect(this.ctx.destination);
             aOsc.start(now);
             aOsc.stop(now + 0.15);
           }
-
           this.step++;
-        }, 210);
+        }, 215);
       }
 
-      // Mechanical blocky clacking burst when cubes split apart
       playSplitSound() {
         if (!this.enabled || !this.ctx) return;
         const now = this.ctx.currentTime;
         for (let i = 0; i < 6; i++) {
-          const t = now + i * 0.055;
+          const t = now + i * 0.05;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = 'square';
-          osc.frequency.setValueAtTime(180 + i * 55, t);
-          osc.frequency.exponentialRampToValueAtTime(90, t + 0.05);
-          gain.gain.setValueAtTime(0.08, t);
+          osc.frequency.setValueAtTime(190 + i * 52, t);
+          osc.frequency.exponentialRampToValueAtTime(95, t + 0.05);
+          gain.gain.setValueAtTime(0.075, t);
           gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
@@ -817,19 +878,65 @@
         }
       }
 
-      // Bright chime when entering/exiting a Numberblock
-      playChime(high = false) {
+      playRiseSweep() {
         if (!this.enabled || !this.ctx) return;
         const now = this.ctx.currentTime;
-        const freqs = high ? [523.25, 659.25, 783.99, 1046.5] : [392.0, 523.25, 659.25];
-        freqs.forEach((f, idx) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.exponentialRampToValueAtTime(540, now + 0.55);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.62);
+      }
+
+      playPew() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.11);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+
+      playPop() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.06);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+
+      playChime() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
           const t = now + idx * 0.07;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(f, t);
           gain.gain.setValueAtTime(0.09, t);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
           osc.start(t);
@@ -837,7 +944,6 @@
         });
       }
 
-      // Celebratory fanfare for completing 1,000,000
       playFanfare() {
         if (!this.enabled || !this.ctx) return;
         const now = this.ctx.currentTime;
@@ -876,7 +982,6 @@
       return tex;
     }
 
-    // Seeded pseudo-random for crisp deterministic Minecraft textures
     function makeRng(seed) {
       let s = seed;
       return () => {
@@ -888,62 +993,55 @@
     const grassTopTex = createPixelTexture((ctx, s) => {
       const rng = makeRng(101);
       const colors = ['#74c947', '#6cc041', '#7ed450', '#63b53a', '#85dc56'];
-      for (let y = 0; y < s; y++) {
+      for (let y = 0; y < s; y++)
         for (let x = 0; x < s; x++) {
           ctx.fillStyle = colors[Math.floor(rng() * colors.length)];
           ctx.fillRect(x, y, 1, 1);
         }
-      }
     });
 
     const dirtTex = createPixelTexture((ctx, s) => {
       const rng = makeRng(202);
       const colors = ['#8b6343', '#7d5638', '#966c4a', '#704b2f', '#a17552'];
-      for (let y = 0; y < s; y++) {
+      for (let y = 0; y < s; y++)
         for (let x = 0; x < s; x++) {
           ctx.fillStyle = colors[Math.floor(rng() * colors.length)];
           ctx.fillRect(x, y, 1, 1);
         }
-      }
     });
 
     const grassSideTex = createPixelTexture((ctx, s) => {
       const rng = makeRng(303);
       const dirtColors = ['#8b6343', '#7d5638', '#966c4a', '#704b2f'];
       const grassColors = ['#74c947', '#6cc041', '#7ed450', '#63b53a'];
-      for (let y = 0; y < s; y++) {
+      for (let y = 0; y < s; y++)
         for (let x = 0; x < s; x++) {
           const overhang = 3 + ((x * 7 + 3) % 3);
-          if (y < overhang) {
-            ctx.fillStyle = grassColors[Math.floor(rng() * grassColors.length)];
-          } else {
-            ctx.fillStyle = dirtColors[Math.floor(rng() * dirtColors.length)];
-          }
+          ctx.fillStyle = y < overhang
+            ? grassColors[Math.floor(rng() * grassColors.length)]
+            : dirtColors[Math.floor(rng() * dirtColors.length)];
           ctx.fillRect(x, y, 1, 1);
         }
-      }
     });
 
     const stoneTex = createPixelTexture((ctx, s) => {
       const rng = makeRng(404);
       const colors = ['#8d9297', '#7f848a', '#9aa0a6', '#72777d'];
-      for (let y = 0; y < s; y++) {
+      for (let y = 0; y < s; y++)
         for (let x = 0; x < s; x++) {
           ctx.fillStyle = colors[Math.floor(rng() * colors.length)];
           ctx.fillRect(x, y, 1, 1);
         }
-      }
     });
 
     const snowTex = createPixelTexture((ctx, s) => {
       const rng = makeRng(505);
       const colors = ['#f8fafc', '#f1f5f9', '#e2e8f0', '#ffffff'];
-      for (let y = 0; y < s; y++) {
+      for (let y = 0; y < s; y++)
         for (let x = 0; x < s; x++) {
           ctx.fillStyle = colors[Math.floor(rng() * colors.length)];
           ctx.fillRect(x, y, 1, 1);
         }
-      }
     });
 
     const logTex = createPixelTexture((ctx, s) => {
@@ -961,89 +1059,24 @@
     const leavesTex = createPixelTexture((ctx, s) => {
       const rng = makeRng(707);
       const colors = ['#3f7f29', '#4b9232', '#336b20', '#58a33c'];
-      for (let y = 0; y < s; y++) {
+      for (let y = 0; y < s; y++)
         for (let x = 0; x < s; x++) {
           ctx.fillStyle = colors[Math.floor(rng() * colors.length)];
           ctx.fillRect(x, y, 1, 1);
         }
-      }
     });
 
-    // Crisp red Numberblock cube with subtle beveled edges so individual cubes pop
-    const numberblockRedTex = createPixelTexture((ctx, s) => {
-      ctx.fillStyle = '#f24438';
+    // Neutral white beveled cube texture so InstancedMesh instance colors tint it cleanly
+    const bevelCubeTex = createPixelTexture((ctx, s) => {
+      ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, s, s);
-      // Top & left subtle bright bevel
-      ctx.fillStyle = '#ff6f61';
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
       ctx.fillRect(0, 0, s, 2);
       ctx.fillRect(0, 0, 2, s);
-      // Bottom & right subtle darker bevel
-      ctx.fillStyle = '#cc2c20';
+      ctx.fillStyle = 'rgba(0,0,0,0.16)';
       ctx.fillRect(0, s - 2, s, 2);
       ctx.fillRect(s - 2, 0, 2, s);
     }, 32);
-
-    // Iconic Numberblock One-style Face Texture (large white eye, maroon border, smiling mouth)
-    function createNumberblockFaceTexture() {
-      const c = document.createElement('canvas');
-      c.width = 512;
-      c.height = 512;
-      const ctx = c.getContext('2d');
-      ctx.clearRect(0, 0, 512, 512);
-
-      // Eye outer maroon/brown border
-      ctx.beginPath();
-      ctx.ellipse(256, 206, 98, 114, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#732920';
-      ctx.fill();
-
-      // Eye white sclera
-      ctx.beginPath();
-      ctx.ellipse(256, 206, 78, 94, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-
-      // Black pupil
-      ctx.beginPath();
-      ctx.ellipse(262, 212, 34, 42, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#222222';
-      ctx.fill();
-
-      // White eye shine
-      ctx.beginPath();
-      ctx.arc(276, 194, 11, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-
-      // Cheerful smiling mouth (outer dark maroon lips)
-      ctx.beginPath();
-      ctx.moveTo(176, 344);
-      ctx.quadraticCurveTo(256, 360, 336, 344);
-      ctx.quadraticCurveTo(324, 434, 256, 434);
-      ctx.quadraticCurveTo(188, 434, 176, 344);
-      ctx.closePath();
-      ctx.fillStyle = '#732920';
-      ctx.fill();
-
-      // Inner dark mouth
-      ctx.beginPath();
-      ctx.moveTo(198, 362);
-      ctx.quadraticCurveTo(256, 374, 314, 362);
-      ctx.quadraticCurveTo(304, 412, 256, 412);
-      ctx.quadraticCurveTo(208, 412, 198, 362);
-      ctx.closePath();
-      ctx.fillStyle = '#3b1511';
-      ctx.fill();
-
-      // White teeth
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(226, 368, 60, 14);
-      ctx.fillRect(234, 386, 44, 12);
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.needsUpdate = true;
-      return tex;
-    }
 
     // =========================================================================
     // 3. THREE.JS SCENE, LIGHTING & SKY SETUP
@@ -1055,40 +1088,39 @@
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#7cc4ff');
-    scene.fog = new THREE.Fog('#9fd5ff', 95, 420);
+    scene.fog = new THREE.Fog('#9fd5ff', 130, 520);
 
-    const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.2, 650);
+    const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.2, 750);
     camera.rotation.order = 'YXZ';
 
-    // Bright sunlit Minecraft lighting
-    const hemiLight = new THREE.HemisphereLight('#e0f2fe', '#4d7c0f', 0.85);
+    const hemiLight = new THREE.HemisphereLight('#e0f2fe', '#4d7c0f', 0.88);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight('#fffbeb', 0.92);
-    sunLight.position.set(80, 150, 90);
+    const sunLight = new THREE.DirectionalLight('#fffbeb', 0.9);
+    sunLight.position.set(90, 180, 110);
     scene.add(sunLight);
 
     // =========================================================================
-    // 4. PROCEDURAL MINECRAFT RIVER VALLEY WORLD (InstancedMesh)
+    // 4. LONG MINECRAFT VOXEL RIVER VALLEY (Supports All 10 Levels along -Z)
     // =========================================================================
-    const BLOCK_SIZE = 2.0;
+    const BLOCK_SIZE = 2.5;
 
     function getRiverCenterX(z) {
-      return Math.sin(z * 0.025) * 14 + Math.cos(z * 0.011) * 8;
+      return Math.sin(z * 0.015) * 14 + Math.cos(z * 0.007) * 7;
     }
 
     function getTerrainHeight(x, z) {
       const riverX = getRiverCenterX(z);
       const distRiver = Math.abs(x - riverX);
-      if (distRiver < 9) return -1; // Riverbed
+      if (distRiver < 11) return -1; // Riverbed
 
-      const bankFactor = Math.min(1, (distRiver - 9) / 14);
-      const hill1 = Math.sin(x * 0.045) * Math.cos(z * 0.04) * 3.0;
-      const hill2 = Math.sin(x * 0.018 + 1.2) * Math.sin(z * 0.022) * 4.5;
-      const mountainFactor = Math.max(0, (distRiver - 54) / 36);
-      const mountain = Math.min(13, mountainFactor * mountainFactor * (11 + Math.sin(z * 0.04) * 4));
+      const bankFactor = Math.min(1, (distRiver - 11) / 16);
+      const hill1 = Math.sin(x * 0.04) * Math.cos(z * 0.032) * 2.6;
+      const hill2 = Math.sin(x * 0.016 + 1.2) * Math.sin(z * 0.018) * 3.8;
+      const mountainFactor = Math.max(0, (distRiver - 52) / 36);
+      const mountain = Math.min(12, mountainFactor * mountainFactor * (10 + Math.sin(z * 0.03) * 3.5));
 
-      return Math.max(0, Math.round((hill1 + hill2 + 2.5) * bankFactor + mountain));
+      return Math.max(0, Math.round((hill1 + hill2 + 2.2) * bankFactor + mountain));
     }
 
     function buildMinecraftWorld() {
@@ -1097,29 +1129,28 @@
       const snowPositions = [];
       const logPositions = [];
       const leafPositions = [];
-
       const rng = makeRng(999);
 
-      // Generate voxel valley from z = +40 to z = -390, x = -96 to +96
-      for (let gz = 20; gz >= -195; gz--) {
+      // Extended valley from z = +45 to z = -1120 so all 10 levels sit nicely along the river
+      for (let gz = 18; gz >= -450; gz -= 1) {
         const z = gz * BLOCK_SIZE;
-        for (let gx = -48; gx <= 48; gx++) {
+        for (let gx = -42; gx <= 42; gx += 1) {
+          // Slight LOD thinning on far outer ridges to keep instanced count fast on iPhone
+          if (Math.abs(gx) > 28 && (Math.abs(gz) % 2 === 1)) continue;
           const x = gx * BLOCK_SIZE;
           const h = getTerrainHeight(x, z);
-          if (h < 0) continue; // Water occupies y = 0
+          if (h < 0) continue;
 
           const y = h * BLOCK_SIZE;
-          if (h >= 12) {
+          if (h >= 11) {
             snowPositions.push(x, y, z);
-            if (h > 13) stonePositions.push(x, y - BLOCK_SIZE, z);
-          } else if (h >= 9) {
+          } else if (h >= 8) {
             stonePositions.push(x, y, z);
           } else {
             grassPositions.push(x, y, z);
           }
 
-          // Add occasional blocky Minecraft trees on grassy hills (away from flight center)
-          if (h >= 1 && h <= 6 && Math.abs(x) > 12 && rng() < 0.012) {
+          if (h >= 1 && h <= 5 && Math.abs(x) > 16 && rng() < 0.008) {
             const trunkH = 2 + Math.floor(rng() * 2);
             for (let ty = 1; ty <= trunkH; ty++) {
               logPositions.push(x, y + ty * BLOCK_SIZE, z);
@@ -1167,35 +1198,23 @@
       addInstancedBlocks(logPositions, new THREE.MeshLambertMaterial({ map: logTex }));
       addInstancedBlocks(leafPositions, new THREE.MeshLambertMaterial({ map: leavesTex }));
 
-      // Bright light-blue reflective river/water plane
-      const waterGeo = new THREE.PlaneGeometry(260, 500);
-      const waterMat = new THREE.MeshLambertMaterial({
-        color: '#63d7ff',
-        transparent: true,
-        opacity: 0.92
-      });
+      // Long light-blue river plane
+      const waterGeo = new THREE.PlaneGeometry(240, 1260);
+      const waterMat = new THREE.MeshLambertMaterial({ color: '#63d7ff', transparent: true, opacity: 0.92 });
       const water = new THREE.Mesh(waterGeo, waterMat);
       water.rotation.x = -Math.PI / 2;
-      water.position.set(0, -0.35, -180);
+      water.position.set(0, -0.4, -560);
       scene.add(water);
 
-      // Soft blocky white Minecraft clouds floating overhead
+      // Blocky white Minecraft clouds
       const cloudGeo = new THREE.BoxGeometry(1, 1, 1);
-      const cloudMat = new THREE.MeshLambertMaterial({
-        color: '#ffffff',
-        transparent: true,
-        opacity: 0.88
-      });
-      const cloudCount = 34;
+      const cloudMat = new THREE.MeshLambertMaterial({ color: '#ffffff', transparent: true, opacity: 0.88 });
+      const cloudCount = 65;
       const cloudMesh = new THREE.InstancedMesh(cloudGeo, cloudMat, cloudCount);
       cloudMesh.frustumCulled = false;
       for (let i = 0; i < cloudCount; i++) {
-        dummy.position.set(
-          (rng() - 0.5) * 380,
-          95 + rng() * 30,
-          40 - rng() * 460
-        );
-        dummy.scale.set(18 + rng() * 34, 3.5 + rng() * 2.5, 14 + rng() * 24);
+        dummy.position.set((rng() - 0.5) * 340, 95 + rng() * 35, 40 - rng() * 1160);
+        dummy.scale.set(20 + rng() * 34, 4 + rng() * 2.5, 16 + rng() * 24);
         dummy.updateMatrix();
         cloudMesh.setMatrixAt(i, dummy.matrix);
       }
@@ -1206,85 +1225,540 @@
     buildMinecraftWorld();
 
     // =========================================================================
-    // 5. NUMBERBLOCKS 1,000 & 1,000,000 INSTANCED-MESH STRUCTURES
+    // 5. OFFICIAL NUMBERBLOCKS 1–10 DEFINITIONS & CANVAS FACE ART
     // =========================================================================
-    const faceTexture = createNumberblockFaceTexture();
+    const RAINBOW_7 = ['#E52B20', '#F58220', '#F8DF2A', '#49B85B', '#38B6E6', '#4B55C4', '#8D55B8'];
+    const GREYS_9   = ['#7A8288', '#A3ABB2', '#C7CDD2'];
 
-    class NumberblockStructure {
-      constructor({ name, gridSize, cubeSize, packedSpacing, splitSpacing, position, triggerDist, startHidden = false }) {
-        this.name = name;
-        this.gridSize = gridSize; // e.g., 10 for 10x10x10 (1,000), 16 for 16x16x16 (4,096 scaled mega)
-        this.cubeSize = cubeSize;
-        this.packedSpacing = packedSpacing;
-        this.splitSpacing = splitSpacing;
-        this.targetPos = position.clone();
-        this.currentPos = position.clone();
-        if (startHidden) {
-          this.currentPos.y = -65;
+    const NB_CONFIGS = [
+      { num: 1,  cols: 1, rows: 1, sub: 5, depth: 5, primary: '#E52B20', limb: '#C81E17', shoe: '#B91C1C', name: 'Numberblock 1' },
+      { num: 2,  cols: 1, rows: 2, sub: 4, depth: 4, primary: '#F58220', limb: '#E06D10', shoe: '#8D55B8', name: 'Numberblock 2' },
+      { num: 3,  cols: 1, rows: 3, sub: 4, depth: 4, primary: '#F8DF2A', limb: '#E52B20', shoe: '#E52B20', name: 'Numberblock 3' },
+      { num: 4,  cols: 1, rows: 4, sub: 3, depth: 4, primary: '#49B85B', limb: '#2E9340', shoe: '#1E7A30', name: 'Numberblock 4' },
+      { num: 5,  cols: 1, rows: 5, sub: 3, depth: 4, primary: '#38B6E6', limb: '#1D74C6', shoe: '#1D56B3', name: 'Numberblock 5' },
+      { num: 6,  cols: 2, rows: 3, sub: 3, depth: 4, primary: '#8D55B8', limb: '#743CA0', shoe: '#D62872', name: 'Numberblock 6' },
+      { num: 7,  cols: 1, rows: 7, sub: 3, depth: 4, primary: '#8D55B8', limb: '#8D55B8', shoe: '#743CA0', name: 'Numberblock 7' },
+      { num: 8,  cols: 2, rows: 4, sub: 3, depth: 4, primary: '#E1267F', limb: '#5C3317', shoe: '#5C3317', name: 'Numberblock 8' },
+      { num: 9,  cols: 3, rows: 3, sub: 3, depth: 4, primary: '#A3ABB2', limb: '#4B5563', shoe: '#374151', name: 'Numberblock 9' },
+      { num: 10, cols: 2, rows: 5, sub: 3, depth: 4, primary: '#FFFFFF', limb: '#E52B20', shoe: '#E52B20', name: 'Numberblock 10' }
+    ];
+
+    function drawStar(ctx, cx, cy, spikes, outerR, innerR, fill, stroke, lineWidth = 0) {
+      let rot = (Math.PI / 2) * 3;
+      const step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke && lineWidth > 0) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
+    }
+
+    function drawSmile(ctx, cx, cy, w, h, lipColor, innerColor = '#3b1511', teeth = true) {
+      ctx.beginPath();
+      ctx.moveTo(cx - w, cy);
+      ctx.quadraticCurveTo(cx, cy + h * 0.25, cx + w, cy);
+      ctx.quadraticCurveTo(cx + w * 0.85, cy + h, cx, cy + h);
+      ctx.quadraticCurveTo(cx - w * 0.85, cy + h, cx - w, cy);
+      ctx.closePath();
+      ctx.fillStyle = lipColor;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(cx - w * 0.72, cy + h * 0.22);
+      ctx.quadraticCurveTo(cx, cy + h * 0.4, cx + w * 0.72, cy + h * 0.22);
+      ctx.quadraticCurveTo(cx + w * 0.6, cy + h * 0.78, cx, cy + h * 0.78);
+      ctx.quadraticCurveTo(cx - w * 0.6, cy + h * 0.78, cx - w * 0.72, cy + h * 0.22);
+      ctx.closePath();
+      ctx.fillStyle = innerColor;
+      ctx.fill();
+
+      if (teeth) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(cx - w * 0.4, cy + h * 0.28, w * 0.8, h * 0.18);
+      }
+    }
+
+    function createCharacterFaceTexture(num, cols, rows) {
+      const W = 512;
+      const H = Math.round(512 * (rows / cols));
+      const c = document.createElement('canvas');
+      c.width = W;
+      c.height = H;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, W, H);
+
+      const unitH = H / rows;
+      const unitW = W / cols;
+      // Face sits in the top block(s)
+      const faceCenterY = num === 1 ? H * 0.5 : (num === 9 ? H * 0.46 : unitH * 0.58);
+      const midX = W * 0.5;
+
+      if (num === 1) {
+        ctx.beginPath();
+        ctx.ellipse(midX, H * 0.42, 105, 118, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#732920';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(midX, H * 0.42, 82, 95, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(midX + 6, H * 0.43, 35, 42, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#1f1f1f';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(midX + 20, H * 0.39, 11, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        drawSmile(ctx, midX, H * 0.69, 82, 84, '#732920');
+      } else if (num === 2) {
+        const ey = unitH * 0.48;
+        // Purple glasses
+        ctx.fillStyle = '#7C3AED';
+        ctx.fillRect(midX - 40, ey - 14, 80, 26);
+        [-95, 95].forEach((ox) => {
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 78, 0, Math.PI * 2);
+          ctx.fillStyle = '#7C3AED';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 56, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox + 4, ey + 2, 26, 0, Math.PI * 2);
+          ctx.fillStyle = '#1f1f1f';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox + 14, ey - 8, 8, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+        });
+        drawSmile(ctx, midX, unitH * 0.78, 72, 68, '#7C3AED');
+      } else if (num === 3) {
+        const ey = unitH * 0.46;
+        [-88, 88].forEach((ox) => {
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 68, 0, Math.PI * 2);
+          ctx.fillStyle = '#EAB308';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 52, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 24, 0, Math.PI * 2);
+          ctx.fillStyle = '#1f1f1f';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox + 9, ey - 8, 8, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+        });
+        drawSmile(ctx, midX, unitH * 0.74, 78, 68, '#E52B20');
+        // 3 red buttons down the front
+        for (let b = 0; b < 3; b++) {
+          ctx.beginPath();
+          ctx.arc(midX, unitH * 1.28 + b * (unitH * 0.36), 34, 0, Math.PI * 2);
+          ctx.fillStyle = '#E52B20';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX - 8, unitH * 1.28 + b * (unitH * 0.36) - 8, 9, 0, Math.PI * 2);
+          ctx.fillStyle = '#ff8a80';
+          ctx.fill();
         }
-        this.triggerDist = triggerDist;
+      } else if (num === 4) {
+        const ey = unitH * 0.52;
+        [-86, 86].forEach((ox) => {
+          // Rectangular green eyebrows
+          ctx.fillStyle = '#166534';
+          ctx.fillRect(midX + ox - 58, ey - 92, 116, 28);
+          // Square eyes
+          ctx.fillStyle = '#166534';
+          ctx.fillRect(midX + ox - 56, ey - 54, 112, 108);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(midX + ox - 44, ey - 42, 88, 84);
+          ctx.fillStyle = '#1f1f1f';
+          ctx.fillRect(midX + ox - 20, ey - 18, 40, 40);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(midX + ox + 4, ey - 14, 12, 12);
+        });
+        drawSmile(ctx, midX, unitH * 0.84, 72, 62, '#166534');
+      } else if (num === 5) {
+        const ey = unitH * 0.5;
+        // Left eye: dark blue star
+        drawStar(ctx, midX - 92, ey, 5, 86, 46, '#1D4ED8');
+        ctx.beginPath();
+        ctx.arc(midX - 92, ey, 42, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(midX - 92, ey, 20, 0, Math.PI * 2);
+        ctx.fillStyle = '#1f1f1f';
+        ctx.fill();
+        // Right eye: dark blue circle
+        ctx.beginPath();
+        ctx.arc(midX + 92, ey, 64, 0, Math.PI * 2);
+        ctx.fillStyle = '#1D4ED8';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(midX + 92, ey, 46, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(midX + 92, ey, 22, 0, Math.PI * 2);
+        ctx.fillStyle = '#1f1f1f';
+        ctx.fill();
+        drawSmile(ctx, midX, unitH * 0.82, 74, 62, '#1D4ED8');
+      } else if (num === 6) {
+        // Light-blue/white dice dots on all 6 blocks
+        for (let r = 0; r < 3; r++) {
+          for (let col = 0; col < 2; col++) {
+            const dx = (col + 0.5) * unitW;
+            const dy = (r + 0.5) * unitH;
+            ctx.beginPath();
+            ctx.arc(dx, dy, 46, 0, Math.PI * 2);
+            ctx.fillStyle = '#dbeafe';
+            ctx.fill();
+          }
+        }
+        const ey = unitH * 1.15;
+        [-95, 95].forEach((ox) => {
+          // Red eyelashes
+          ctx.strokeStyle = '#E11D48';
+          ctx.lineWidth = 10;
+          for (let a = -2; a <= 2; a++) {
+            const ang = -Math.PI / 2 + a * 0.35;
+            ctx.beginPath();
+            ctx.moveTo(midX + ox + Math.cos(ang) * 48, ey + Math.sin(ang) * 48);
+            ctx.lineTo(midX + ox + Math.cos(ang) * 76, ey + Math.sin(ang) * 76);
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 54, 0, Math.PI * 2);
+          ctx.fillStyle = '#E11D48';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 42, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 20, 0, Math.PI * 2);
+          ctx.fillStyle = '#1f1f1f';
+          ctx.fill();
+        });
+        drawSmile(ctx, midX, unitH * 1.72, 78, 66, '#EC4899');
+      } else if (num === 7) {
+        const ey = unitH * 0.5;
+        [-84, 84].forEach((ox) => {
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 62, 0, Math.PI * 2);
+          ctx.fillStyle = '#FACC15';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 46, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 22, 0, Math.PI * 2);
+          ctx.fillStyle = '#1f1f1f';
+          ctx.fill();
+        });
+        drawSmile(ctx, midX, unitH * 0.82, 76, 68, '#FACC15');
+      } else if (num === 8) {
+        const ey = unitH * 0.9;
+        // Brown superhero mask
+        ctx.fillStyle = '#5C3317';
+        ctx.beginPath();
+        ctx.roundRect(midX - 180, ey - 70, 360, 140, 65);
+        ctx.fill();
+        [-86, 86].forEach((ox) => {
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 48, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 22, 0, Math.PI * 2);
+          ctx.fillStyle = '#1f1f1f';
+          ctx.fill();
+        });
+        drawSmile(ctx, midX, unitH * 1.52, 82, 66, '#5C3317');
+      } else if (num === 9) {
+        const ey = H * 0.44;
+        [-94, 94].forEach((ox) => {
+          // Thick dark-grey rectangular eyebrows
+          ctx.fillStyle = '#374151';
+          ctx.fillRect(midX + ox - 64, ey - 92, 128, 30);
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 62, 0, Math.PI * 2);
+          ctx.fillStyle = '#374151';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 48, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 22, 0, Math.PI * 2);
+          ctx.fillStyle = '#1f1f1f';
+          ctx.fill();
+        });
+        drawSmile(ctx, midX, H * 0.68, 86, 70, '#374151');
+      } else if (num === 10) {
+        // Red borders around white 2x5 blocks
+        ctx.strokeStyle = '#E52B20';
+        ctx.lineWidth = 22;
+        ctx.strokeRect(11, 11, W - 22, H - 22);
+        const ey = unitH * 0.92;
+        [-96, 96].forEach((ox) => {
+          drawStar(ctx, midX + ox, ey, 5, 82, 42, '#E52B20');
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 36, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + ox, ey, 17, 0, Math.PI * 2);
+          ctx.fillStyle = '#1f1f1f';
+          ctx.fill();
+        });
+        drawSmile(ctx, midX, unitH * 1.56, 80, 68, '#E52B20');
+      }
 
-        this.isRevealed = !startHidden;
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function createBadgeTexture(num, accentColor) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.beginPath();
+      ctx.arc(128, 128, 112, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = accentColor === '#FFFFFF' ? '#E52B20' : accentColor;
+      ctx.stroke();
+
+      ctx.fillStyle = '#111827';
+      ctx.font = '900 132px "Segoe UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(num), 128, 136);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    // =========================================================================
+    // 6. NUMBERBLOCK LEVEL STRUCTURE (Solid -> Fade Face/Limbs -> 3D Maze)
+    // =========================================================================
+    class NumberblockLevel {
+      constructor(cfg, index, zPos) {
+        this.cfg = cfg;
+        this.levelNum = cfg.num;
+        this.index = index;
+
+        this.nx = cfg.cols * cfg.sub;
+        this.ny = cfg.rows * cfg.sub;
+        this.nz = cfg.depth;
+
+        // Keep every character impressively tall & wide so corridors are fun to fly through
+        this.cubeSize = cfg.rows >= 5 ? 1.8 : (cfg.rows >= 3 ? 2.1 : 2.6);
+        this.packedSpacing = this.cubeSize;
+        this.splitSpacing = this.cubeSize * 2.55;
+
+        const packedH = this.ny * this.packedSpacing;
+        this.targetPos = new THREE.Vector3(
+          getRiverCenterX(zPos) * 0.25,
+          Math.max(18, packedH * 0.5 + 8),
+          zPos
+        );
+        this.currentPos = this.targetPos.clone();
+        this.isRevealed = index === 0;
+        if (!this.isRevealed) {
+          this.currentPos.y = -packedH - 35;
+        }
+
         this.isSplit = false;
-        this.splitProgress = 0; // 0 = packed solid cube, 1 = fully split into flyable 3D grid
+        this.splitProgress = 0;
         this.entered = false;
-        this.exited = false;
+        this.cleared = false;
+        this.triggerDist = Math.max(42, packedH * 0.95 + 24);
 
         this.group = new THREE.Group();
         this.group.position.copy(this.currentPos);
         scene.add(this.group);
 
-        // InstancedMesh for all individual red cubes
-        const count = gridSize * gridSize * gridSize;
-        const geo = new THREE.BoxGeometry(cubeSize, cubeSize, cubeSize);
-        const mat = new THREE.MeshLambertMaterial({ map: numberblockRedTex });
+        // InstancedMesh for all sub-cubes with per-instance color
+        const count = this.nx * this.ny * this.nz;
+        const geo = new THREE.BoxGeometry(this.cubeSize, this.cubeSize, this.cubeSize);
+        const mat = new THREE.MeshLambertMaterial({ map: bevelCubeTex });
         this.mesh = new THREE.InstancedMesh(geo, mat, count);
         this.mesh.frustumCulled = false;
+
+        const colorObj = new THREE.Color();
+        let idx = 0;
+        for (let x = 0; x < this.nx; x++) {
+          for (let y = 0; y < this.ny; y++) {
+            const unitRow = Math.floor(y / cfg.sub); // 0 = bottom
+            for (let z = 0; z < this.nz; z++) {
+              let hex = cfg.primary;
+              if (cfg.num === 7) {
+                hex = RAINBOW_7[Math.min(6, unitRow)];
+              } else if (cfg.num === 9) {
+                hex = GREYS_9[Math.min(2, unitRow)];
+              } else if (cfg.num === 10) {
+                // White front face blocks, red outer rim/sides
+                const isFront = z === this.nz - 1;
+                const isBorder = x === 0 || x === this.nx - 1 || y === 0 || y === this.ny - 1;
+                hex = (isFront && !isBorder) ? '#FFFFFF' : '#E52B20';
+              }
+              colorObj.set(hex);
+              this.mesh.setColorAt(idx++, colorObj);
+            }
+          }
+        }
+        if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true;
         this.group.add(this.mesh);
 
-        // Iconic Numberblock One-style Face on front (+Z) side
-        const totalPackedSize = gridSize * packedSpacing;
-        const faceGeo = new THREE.PlaneGeometry(totalPackedSize * 0.86, totalPackedSize * 0.86);
-        this.faceMat = new THREE.MeshBasicMaterial({
-          map: faceTexture,
+        // Decorative Overlay Group (Face + Limbs + Crown/Hair + Numberling Badge)
+        // Fades out smoothly before the cubes split apart!
+        this.decorGroup = new THREE.Group();
+        this.decorMaterials = [];
+        this.group.add(this.decorGroup);
+
+        const packedW = this.nx * this.packedSpacing;
+        const packedD = this.nz * this.packedSpacing;
+
+        // 1. Canvas-drawn Face on front (+Z)
+        const faceTex = createCharacterFaceTexture(cfg.num, cfg.cols, cfg.rows);
+        const faceMat = new THREE.MeshBasicMaterial({
+          map: faceTex,
           transparent: true,
-          opacity: 1.0,
+          opacity: 1,
           depthWrite: false
         });
-        this.faceMesh = new THREE.Mesh(faceGeo, this.faceMat);
-        this.faceMesh.position.set(0, 0, totalPackedSize * 0.5 + 0.08);
-        this.group.add(this.faceMesh);
+        this.decorMaterials.push(faceMat);
+        const faceMesh = new THREE.Mesh(new THREE.PlaneGeometry(packedW * 0.96, packedH * 0.96), faceMat);
+        faceMesh.position.set(0, 0, packedD * 0.5 + 0.12);
+        this.decorGroup.add(faceMesh);
+
+        // 2. Floating Numberling Badge on top
+        const badgeTex = createBadgeTexture(cfg.num, cfg.primary);
+        const badgeMat = new THREE.MeshBasicMaterial({
+          map: badgeTex,
+          transparent: true,
+          opacity: 1,
+          side: THREE.DoubleSide
+        });
+        this.decorMaterials.push(badgeMat);
+        const badgeSize = Math.max(4.5, packedW * 0.45);
+        const badgeMesh = new THREE.Mesh(new THREE.PlaneGeometry(badgeSize, badgeSize), badgeMat);
+        badgeMesh.position.set(0, packedH * 0.5 + badgeSize * 0.72, 0);
+        this.decorGroup.add(badgeMesh);
+
+        // 3. 3D Arms, Legs & Character Accessories
+        const limbMat = new THREE.MeshLambertMaterial({ color: cfg.limb, transparent: true, opacity: 1 });
+        const shoeMat = new THREE.MeshLambertMaterial({ color: cfg.shoe, transparent: true, opacity: 1 });
+        this.decorMaterials.push(limbMat, shoeMat);
+
+        const armW = Math.max(1.2, this.cubeSize * 0.55);
+        const armL = Math.max(4.0, packedW * 0.42);
+        if (cfg.num === 8) {
+          // Octoblock: 8 tentacle limbs!
+          for (let side of [-1, 1]) {
+            for (let t = 0; t < 4; t++) {
+              const tentacle = new THREE.Mesh(new THREE.BoxGeometry(armL * 0.9, armW * 0.85, armW * 0.85), limbMat);
+              const ty = -packedH * 0.34 + t * (packedH * 0.22);
+              tentacle.position.set(side * (packedW * 0.5 + armL * 0.42), ty, 0);
+              tentacle.rotation.z = side * (0.25 - t * 0.12);
+              this.decorGroup.add(tentacle);
+            }
+          }
+        } else {
+          // Left & Right Arms
+          for (let side of [-1, 1]) {
+            const arm = new THREE.Mesh(new THREE.BoxGeometry(armL, armW, armW), limbMat);
+            arm.position.set(side * (packedW * 0.5 + armL * 0.42), packedH * 0.05, 0);
+            arm.rotation.z = side * -0.35;
+            this.decorGroup.add(arm);
+          }
+          // Left & Right Legs + Shoes
+          const legH = Math.max(2.6, this.cubeSize * 1.4);
+          for (let side of [-1, 1]) {
+            const leg = new THREE.Mesh(new THREE.BoxGeometry(armW * 1.1, legH, armW * 1.1), limbMat);
+            leg.position.set(side * Math.max(1.8, packedW * 0.22), -packedH * 0.5 - legH * 0.45, 0);
+            this.decorGroup.add(leg);
+
+            const shoe = new THREE.Mesh(new THREE.BoxGeometry(armW * 1.7, armW * 0.9, armW * 2.2), shoeMat);
+            shoe.position.set(side * Math.max(1.8, packedW * 0.22), -packedH * 0.5 - legH * 0.95, armW * 0.4);
+            this.decorGroup.add(shoe);
+          }
+        }
+
+        // Character #3 Red 3-Pointed Jester Crown
+        if (cfg.num === 3) {
+          const crownMat = new THREE.MeshLambertMaterial({ color: '#E52B20', transparent: true, opacity: 1 });
+          this.decorMaterials.push(crownMat);
+          for (let k = -1; k <= 1; k++) {
+            const spike = new THREE.Mesh(new THREE.ConeGeometry(1.5, 4.2, 4), crownMat);
+            spike.position.set(k * 2.4, packedH * 0.5 + 1.8, 0);
+            spike.rotation.z = -k * 0.28;
+            this.decorGroup.add(spike);
+          }
+        }
+
+        // Character #7 Rainbow Hair Tuft
+        if (cfg.num === 7) {
+          RAINBOW_7.forEach((col, ci) => {
+            const hMat = new THREE.MeshLambertMaterial({ color: col, transparent: true, opacity: 1 });
+            this.decorMaterials.push(hMat);
+            const tuft = new THREE.Mesh(new THREE.BoxGeometry(0.9, 2.8, 0.9), hMat);
+            tuft.position.set((ci - 3) * 0.95, packedH * 0.5 + 1.3, 0);
+            this.decorGroup.add(tuft);
+          });
+        }
 
         this._dummy = new THREE.Object3D();
         this.updateMatrices(this.packedSpacing);
       }
 
       getCurrentSpacing() {
-        // First 25% of progress fades the face while keeping the full solid red cube intact;
-        // remaining 75% smoothly splits the cubes into 3D corridors.
         const splitPhase = Math.max(0, (this.splitProgress - 0.25) / 0.75);
-        const t = this.easeOutCubic(splitPhase);
+        const t = 1 - Math.pow(1 - splitPhase, 3);
         return this.packedSpacing + (this.splitSpacing - this.packedSpacing) * t;
       }
 
-      getHalfExtent() {
-        return ((this.gridSize - 1) * this.getCurrentSpacing() + this.cubeSize) * 0.5;
-      }
-
-      easeOutCubic(x) {
-        return 1 - Math.pow(1 - x, 3);
+      getHalfExtents() {
+        const s = this.getCurrentSpacing();
+        return {
+          hx: ((this.nx - 1) * s + this.cubeSize) * 0.5,
+          hy: ((this.ny - 1) * s + this.cubeSize) * 0.5,
+          hz: ((this.nz - 1) * s + this.cubeSize) * 0.5
+        };
       }
 
       updateMatrices(spacingOverride) {
-        const spacing = spacingOverride !== undefined ? spacingOverride : this.getCurrentSpacing();
-        const half = (this.gridSize - 1) * 0.5;
+        const s = spacingOverride !== undefined ? spacingOverride : this.getCurrentSpacing();
+        const hx = (this.nx - 1) * 0.5;
+        const hy = (this.ny - 1) * 0.5;
+        const hz = (this.nz - 1) * 0.5;
         let idx = 0;
-        for (let x = 0; x < this.gridSize; x++) {
-          const px = (x - half) * spacing;
-          for (let y = 0; y < this.gridSize; y++) {
-            const py = (y - half) * spacing;
-            for (let z = 0; z < this.gridSize; z++) {
-              const pz = (z - half) * spacing;
+        for (let x = 0; x < this.nx; x++) {
+          const px = (x - hx) * s;
+          for (let y = 0; y < this.ny; y++) {
+            const py = (y - hy) * s;
+            for (let z = 0; z < this.nz; z++) {
+              const pz = (z - hz) * s;
               this._dummy.position.set(px, py, pz);
               this._dummy.updateMatrix();
               this.mesh.setMatrixAt(idx++, this._dummy.matrix);
@@ -1295,7 +1769,10 @@
       }
 
       reveal() {
-        this.isRevealed = true;
+        if (!this.isRevealed) {
+          this.isRevealed = true;
+          sound.playRiseSweep();
+        }
       }
 
       triggerSplit(playSfx = true) {
@@ -1311,113 +1788,216 @@
       }
 
       update(dt) {
-        // Smooth rise animation when revealed (e.g. 1,000,000 rising from horizon)
         if (this.isRevealed && Math.abs(this.currentPos.y - this.targetPos.y) > 0.05) {
-          this.currentPos.y += (this.targetPos.y - this.currentPos.y) * Math.min(1, dt * 1.8);
+          this.currentPos.y += (this.targetPos.y - this.currentPos.y) * Math.min(1, dt * 2.2);
           this.group.position.copy(this.currentPos);
         }
 
-        // Smooth split / collapse animation
         const targetSplit = this.isSplit ? 1 : 0;
         if (Math.abs(this.splitProgress - targetSplit) > 0.001) {
-          const speed = this.isSplit ? 0.65 : 0.95;
+          const speed = this.isSplit ? 0.72 : 1.05;
           if (this.splitProgress < targetSplit) {
             this.splitProgress = Math.min(1, this.splitProgress + dt * speed);
           } else {
             this.splitProgress = Math.max(0, this.splitProgress - dt * speed);
           }
           this.updateMatrices();
-          // Step 1 -> Step 2: Smoothly fade out face during first 25% before cubes separate
-          this.faceMat.opacity = Math.max(0, 1 - this.splitProgress / 0.25);
-          this.faceMesh.visible = this.faceMat.opacity > 0.01;
+          const op = Math.max(0, 1 - this.splitProgress / 0.25);
+          this.decorGroup.visible = op > 0.01;
+          for (let i = 0; i < this.decorMaterials.length; i++) {
+            this.decorMaterials[i].opacity = op;
+          }
         }
       }
 
-      // Fast O(1) analytical sliding collision against nearest red cube in the 3D grid
-      resolveCollision(pos, playerRadius = 0.75) {
+      resolveCollision(pos, playerRadius = 0.72) {
         if (!this.isRevealed) return;
-        const localX = pos.x - this.currentPos.x;
-        const localY = pos.y - this.currentPos.y;
-        const localZ = pos.z - this.currentPos.z;
-
-        const halfExtent = this.getHalfExtent() + playerRadius;
-        if (
-          Math.abs(localX) > halfExtent ||
-          Math.abs(localY) > halfExtent ||
-          Math.abs(localZ) > halfExtent
-        ) {
+        const lx = pos.x - this.currentPos.x;
+        const ly = pos.y - this.currentPos.y;
+        const lz = pos.z - this.currentPos.z;
+        const { hx, hy, hz } = this.getHalfExtents();
+        if (Math.abs(lx) > hx + playerRadius || Math.abs(ly) > hy + playerRadius || Math.abs(lz) > hz + playerRadius) {
           return;
         }
 
-        const spacing = this.getCurrentSpacing();
-        const halfIdx = (this.gridSize - 1) * 0.5;
-        const gx = Math.round(localX / spacing + halfIdx);
-        const gy = Math.round(localY / spacing + halfIdx);
-        const gz = Math.round(localZ / spacing + halfIdx);
+        const s = this.getCurrentSpacing();
+        const gx = Math.round(lx / s + (this.nx - 1) * 0.5);
+        const gy = Math.round(ly / s + (this.ny - 1) * 0.5);
+        const gz = Math.round(lz / s + (this.nz - 1) * 0.5);
+        if (gx < 0 || gx >= this.nx || gy < 0 || gy >= this.ny || gz < 0 || gz >= this.nz) return;
 
-        if (gx < 0 || gx >= this.gridSize || gy < 0 || gy >= this.gridSize || gz < 0 || gz >= this.gridSize) {
-          return;
-        }
+        const cx = (gx - (this.nx - 1) * 0.5) * s;
+        const cy = (gy - (this.ny - 1) * 0.5) * s;
+        const cz = (gz - (this.nz - 1) * 0.5) * s;
 
-        const cx = (gx - halfIdx) * spacing;
-        const cy = (gy - halfIdx) * spacing;
-        const cz = (gz - halfIdx) * spacing;
-
-        const dx = localX - cx;
-        const dy = localY - cy;
-        const dz = localZ - cz;
+        const dx = lx - cx, dy = ly - cy, dz = lz - cz;
         const minDist = this.cubeSize * 0.5 + playerRadius;
-
         if (Math.abs(dx) < minDist && Math.abs(dy) < minDist && Math.abs(dz) < minDist) {
           const ox = minDist - Math.abs(dx);
           const oy = minDist - Math.abs(dy);
           const oz = minDist - Math.abs(dz);
-          if (ox < oy && ox < oz) {
-            pos.x += dx >= 0 ? ox : -ox;
-          } else if (oy < oz) {
-            pos.y += dy >= 0 ? oy : -oy;
-          } else {
-            pos.z += dz >= 0 ? oz : -oz;
-          }
+          if (ox < oy && ox < oz) pos.x += dx >= 0 ? ox : -ox;
+          else if (oy < oz) pos.y += dy >= 0 ? oy : -oy;
+          else pos.z += dz >= 0 ? oz : -oz;
         }
       }
     }
 
-    // Stage 1: Numberblock 1,000 (10x10x10 = 1,000 exact red cubes)
-    const nb1000 = new NumberblockStructure({
-      name: 'Numberblock 1,000',
-      gridSize: 10,
-      cubeSize: 1.8,
-      packedSpacing: 1.8,
-      splitSpacing: 4.5,
-      position: new THREE.Vector3(0, 14, -48),
-      triggerDist: 38,
-      startHidden: false
-    });
-
-    // Stage 2: Numberblock 1,000,000 (Colossal 16x16x16 = 4,096 scaled mega-cubes for 60 FPS on iPhone)
-    const nb1000000 = new NumberblockStructure({
-      name: 'Numberblock 1,000,000',
-      gridSize: 16,
-      cubeSize: 3.2,
-      packedSpacing: 3.2,
-      splitSpacing: 7.6,
-      position: new THREE.Vector3(0, 52, -235),
-      triggerDist: 92,
-      startHidden: true
-    });
+    // Build all 10 Numberblock levels spaced progressively down the -Z valley
+    const LEVEL_SPACING = 105;
+    const levels = NB_CONFIGS.map((cfg, idx) => new NumberblockLevel(cfg, idx, -48 - idx * LEVEL_SPACING));
 
     // =========================================================================
-    // 6. PLAYER STATE, CONTROLS (iPHONE MULTI-TOUCH + DESKTOP) & HUD
+    // 7. FLOATING RANDOM BALLOON BLOCK CHARACTERS, PROJECTILES & CONFETTI
+    // =========================================================================
+    const balloons = [];
+    const projectiles = [];
+    const particles = [];
+
+    // Pre-generate mini balloon face textures for Numberblocks 1-10
+    const balloonFaceTextures = NB_CONFIGS.map((cfg) => {
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = cfg.num === 7 ? '#F8DF2A' : (cfg.num === 10 ? '#FFFFFF' : cfg.primary);
+      ctx.fillRect(0, 0, 128, 128);
+      // Glossy balloon highlight
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      ctx.beginPath();
+      ctx.ellipse(30, 26, 18, 10, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+      // Cute eyes + smile
+      const eyePositions = cfg.num === 1 ? [64] : [42, 86];
+      eyePositions.forEach((ex) => {
+        ctx.beginPath();
+        ctx.arc(ex, 52, 16, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(ex, 52, 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#111827';
+        ctx.fill();
+      });
+      ctx.beginPath();
+      ctx.arc(64, 78, 20, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.strokeStyle = '#3b1511';
+      ctx.lineWidth = 6;
+      ctx.stroke();
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    });
+
+    const balloonGeo = new THREE.BoxGeometry(3.2, 3.2, 3.2);
+    const stringGeo = new THREE.CylinderGeometry(0.06, 0.06, 5.2, 6);
+    const stringMat = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+
+    function spawnBalloonWave(centerZ, centerY) {
+      const count = 9 + Math.floor(Math.random() * 4); // 9 to 12 balloons
+      for (let i = 0; i < count; i++) {
+        const styleIdx = Math.floor(Math.random() * NB_CONFIGS.length);
+        const cfg = NB_CONFIGS[styleIdx];
+        const colorHex = cfg.num === 7 ? RAINBOW_7[Math.floor(Math.random() * 7)] : (cfg.num === 10 ? '#E52B20' : cfg.primary);
+
+        const group = new THREE.Group();
+        const sideMat = new THREE.MeshLambertMaterial({ color: colorHex });
+        const frontMat = new THREE.MeshLambertMaterial({ map: balloonFaceTextures[styleIdx] });
+        const cube = new THREE.Mesh(balloonGeo, [sideMat, sideMat, sideMat, sideMat, frontMat, sideMat]);
+        group.add(cube);
+
+        const str = new THREE.Mesh(stringGeo, stringMat);
+        str.position.y = -4.2;
+        group.add(str);
+
+        const bx = (Math.random() - 0.5) * 44;
+        const by = Math.max(12, centerY + (Math.random() - 0.35) * 20);
+        const bz = centerZ - 14 - Math.random() * 34;
+        group.position.set(bx, by, bz);
+        scene.add(group);
+
+        balloons.push({
+          group,
+          color: colorHex,
+          baseY: by,
+          phase: Math.random() * Math.PI * 2,
+          driftX: (Math.random() - 0.5) * 2.2,
+          radius: 2.35
+        });
+      }
+    }
+
+    const projGeo = new THREE.OctahedronGeometry(0.65, 0);
+    const projMat = new THREE.MeshBasicMaterial({ color: '#fde047' });
+    const particleGeo = new THREE.BoxGeometry(0.75, 0.75, 0.75);
+
+    function spawnConfettiBurst(pos, mainColor, count = 16) {
+      const colors = [mainColor, '#fde047', '#ffffff', '#38bdf8', '#f97316'];
+      for (let i = 0; i < count; i++) {
+        const mat = new THREE.MeshBasicMaterial({ color: colors[i % colors.length] });
+        const mesh = new THREE.Mesh(particleGeo, mat);
+        mesh.position.copy(pos);
+        scene.add(mesh);
+        particles.push({
+          mesh,
+          vel: new THREE.Vector3(
+            (Math.random() - 0.5) * 26,
+            (Math.random() - 0.2) * 24,
+            (Math.random() - 0.5) * 26
+          ),
+          life: 0.75 + Math.random() * 0.45
+        });
+      }
+    }
+
+    const scorePopupsEl = document.getElementById('score-popups');
+    function showFloatingScore(worldPos, text = '+100') {
+      const p = worldPos.clone().project(camera);
+      if (p.z > 1) return;
+      const sx = (p.x * 0.5 + 0.5) * window.innerWidth;
+      const sy = (-p.y * 0.5 + 0.5) * window.innerHeight;
+      const div = document.createElement('div');
+      div.className = 'pop-score';
+      div.textContent = text;
+      div.style.left = sx + 'px';
+      div.style.top = sy + 'px';
+      scorePopupsEl.appendChild(div);
+      setTimeout(() => div.remove(), 860);
+    }
+
+    let lastShotTime = 0;
+    function fireProjectile() {
+      const now = performance.now();
+      if (now - lastShotTime < 150) return; // Crisp rapid-fire cadence
+      lastShotTime = now;
+      sound.playPew();
+
+      const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion).normalize();
+      const mesh = new THREE.Mesh(projGeo, projMat);
+      mesh.position.copy(camera.position).addScaledVector(dir, 1.8);
+      scene.add(mesh);
+
+      projectiles.push({
+        mesh,
+        vel: dir.multiplyScalar(135),
+        life: 1.8
+      });
+    }
+
+    // =========================================================================
+    // 8. PLAYER STATE, CONTROLS (iPHONE MULTI-TOUCH + DESKTOP) & HUD
     // =========================================================================
     const player = {
-      pos: new THREE.Vector3(0, 14, 16),
+      pos: new THREE.Vector3(0, 18, 12),
       vel: new THREE.Vector3(0, 0, 0),
       yaw: 0,
       pitch: 0,
       boost: false,
       ghostMode: false,
-      stage: 1 // 1 = 1,000, 2 = 1,000,000, 3 = Free Fly
+      currentLevelIdx: 0,
+      score: 0,
+      balloonsPopped: 0,
+      allCleared: false
     };
 
     const input = {
@@ -1427,105 +2007,108 @@
       right: false,
       up: false,
       down: false,
-      boostHold: false
+      shootHold: false
     };
 
-    // UI Elements
+    const crosshairEl = document.getElementById('crosshair');
     const bannerEl = document.getElementById('banner');
     const bannerTitleEl = document.getElementById('banner-title');
     const bannerSubEl = document.getElementById('banner-sub');
-    const hudStageLabel = document.getElementById('hud-stage-label');
+    const hudLevelLabel = document.getElementById('hud-level-label');
     const hudStageTitle = document.getElementById('hud-stage-title');
-    const hudAlt = document.getElementById('hud-alt');
-    const hudSpd = document.getElementById('hud-spd');
+    const hudScore = document.getElementById('hud-score');
+    const hudBalloons = document.getElementById('hud-balloons');
     const hudDist = document.getElementById('hud-dist');
+    const hudObjective = document.getElementById('hud-objective');
 
     let bannerTimeout = null;
-    function showBanner(title, sub, duration = 3400) {
+    function showBanner(title, sub, isClear = false, duration = 3200) {
       bannerTitleEl.textContent = title;
       bannerSubEl.textContent = sub;
+      bannerEl.classList.toggle('clear-style', isClear);
       bannerEl.classList.add('show');
       clearTimeout(bannerTimeout);
-      bannerTimeout = setTimeout(() => {
-        bannerEl.classList.remove('show');
-      }, duration);
+      bannerTimeout = setTimeout(() => bannerEl.classList.remove('show'), duration);
     }
 
-    // --- Desktop Keyboard Controls ---
-    let lastWTime = 0;
+    function jumpToLevel(idx) {
+      const lvl = levels[idx];
+      player.currentLevelIdx = idx;
+      player.allCleared = false;
+      lvl.reveal();
+      lvl.isSplit = false;
+      lvl.splitProgress = 0;
+      lvl.entered = false;
+      lvl.cleared = false;
+      lvl.updateMatrices(lvl.packedSpacing);
+      lvl.decorGroup.visible = true;
+      lvl.decorMaterials.forEach((m) => (m.opacity = 1));
+
+      player.pos.set(lvl.targetPos.x, lvl.targetPos.y, lvl.targetPos.z + lvl.triggerDist + 14);
+      player.vel.set(0, 0, 0);
+      player.yaw = 0;
+      player.pitch = 0;
+      showBanner(`LEVEL ${lvl.levelNum} • ${lvl.cfg.name.toUpperCase()}`, 'Fly close to break it into a 3D cube maze!');
+    }
+
+    // Populate Level Picker Modal
+    const levelGridEl = document.getElementById('level-grid');
+    NB_CONFIGS.forEach((cfg, idx) => {
+      const b = document.createElement('button');
+      b.className = 'lvl-pick-btn';
+      b.textContent = cfg.num;
+      b.style.background = cfg.num === 7
+        ? 'linear-gradient(135deg,#E52B20,#F8DF2A,#49B85B,#38B6E6,#8D55B8)'
+        : (cfg.num === 10 ? '#E52B20' : cfg.primary);
+      b.addEventListener('click', () => {
+        document.getElementById('levels-modal').classList.add('hidden');
+        jumpToLevel(idx);
+      });
+      levelGridEl.appendChild(b);
+    });
+
+    // Desktop Keyboard Controls
     window.addEventListener('keydown', (e) => {
       switch (e.code) {
-        case 'KeyW':
-        case 'ArrowUp':
-          if (!input.forward) {
-            const now = performance.now();
-            if (now - lastWTime < 280) player.boost = true;
-            lastWTime = now;
-          }
-          input.forward = true;
-          break;
-        case 'KeyS':
-        case 'ArrowDown':
-          input.back = true;
-          break;
-        case 'KeyA':
-        case 'ArrowLeft':
-          input.left = true;
-          break;
-        case 'KeyD':
-        case 'ArrowRight':
-          input.right = true;
-          break;
-        case 'Space':
-          input.up = true;
-          break;
-        case 'ShiftLeft':
-        case 'ShiftRight':
-          input.down = true;
-          break;
-        case 'KeyE':
-        case 'KeyF':
+        case 'KeyW': case 'ArrowUp': input.forward = true; break;
+        case 'KeyS': case 'ArrowDown': input.back = true; break;
+        case 'KeyA': case 'ArrowLeft': input.left = true; break;
+        case 'KeyD': case 'ArrowRight': input.right = true; break;
+        case 'Space': case 'KeyQ': input.up = true; break;
+        case 'ShiftLeft': case 'ShiftRight': input.down = true; break;
+        case 'KeyE': case 'KeyF':
           player.boost = !player.boost;
           syncBoostUI();
+          break;
+        case 'KeyX': case 'Enter':
+          input.shootHold = true;
+          fireProjectile();
           break;
       }
     });
 
     window.addEventListener('keyup', (e) => {
       switch (e.code) {
-        case 'KeyW':
-        case 'ArrowUp':
-          input.forward = false;
-          break;
-        case 'KeyS':
-        case 'ArrowDown':
-          input.back = false;
-          break;
-        case 'KeyA':
-        case 'ArrowLeft':
-          input.left = false;
-          break;
-        case 'KeyD':
-        case 'ArrowRight':
-          input.right = false;
-          break;
-        case 'Space':
-          input.up = false;
-          break;
-        case 'ShiftLeft':
-        case 'ShiftRight':
-          input.down = false;
-          break;
+        case 'KeyW': case 'ArrowUp': input.forward = false; break;
+        case 'KeyS': case 'ArrowDown': input.back = false; break;
+        case 'KeyA': case 'ArrowLeft': input.left = false; break;
+        case 'KeyD': case 'ArrowRight': input.right = false; break;
+        case 'Space': case 'KeyQ': input.up = false; break;
+        case 'ShiftLeft': case 'ShiftRight': input.down = false; break;
+        case 'KeyX': case 'Enter': input.shootHold = false; break;
       }
     });
 
-    // --- Desktop Mouse Look (Pointer Lock + Drag Fallback) ---
+    // Desktop Mouse Look + Left-Click Shoot
     let isMouseDragging = false;
-    let lastMouseX = 0;
-    let lastMouseY = 0;
+    let lastMouseX = 0, lastMouseY = 0;
 
     canvas.addEventListener('mousedown', (e) => {
       if (e.button !== 0) return;
+      if (document.pointerLockElement === canvas) {
+        fireProjectile();
+        return;
+      }
       isMouseDragging = true;
       lastMouseX = e.clientX;
       lastMouseY = e.clientY;
@@ -1533,11 +2116,7 @@
         try { canvas.requestPointerLock(); } catch (_) {}
       }
     });
-
-    window.addEventListener('mouseup', () => {
-      isMouseDragging = false;
-    });
-
+    window.addEventListener('mouseup', () => { isMouseDragging = false; });
     window.addEventListener('mousemove', (e) => {
       if (document.pointerLockElement === canvas) {
         player.yaw -= e.movementX * 0.0024;
@@ -1552,11 +2131,9 @@
       }
     });
 
-    // --- iPhone / Multi-Touch Look (Main Screen Drag) ---
+    // iPhone Multi-Touch Look (Drag anywhere on canvas)
     let lookTouchId = null;
-    let lastTouchX = 0;
-    let lastTouchY = 0;
-
+    let lastTouchX = 0, lastTouchY = 0;
     canvas.addEventListener('touchstart', (e) => {
       for (let i = 0; i < e.changedTouches.length; i++) {
         const t = e.changedTouches[i];
@@ -1567,7 +2144,6 @@
         }
       }
     }, { passive: false });
-
     canvas.addEventListener('touchmove', (e) => {
       e.preventDefault();
       for (let i = 0; i < e.changedTouches.length; i++) {
@@ -1582,40 +2158,31 @@
         }
       }
     }, { passive: false });
-
     const endLookTouch = (e) => {
       for (let i = 0; i < e.changedTouches.length; i++) {
-        if (e.changedTouches[i].identifier === lookTouchId) {
-          lookTouchId = null;
-        }
+        if (e.changedTouches[i].identifier === lookTouchId) lookTouchId = null;
       }
     };
     canvas.addEventListener('touchend', endLookTouch);
     canvas.addEventListener('touchcancel', endLookTouch);
 
-    // --- iPhone / Multi-Touch D-Pad (Supports smooth thumb sliding) ---
+    // iPhone Multi-Touch D-Pad
     const dpadContainer = document.getElementById('dpad-container');
     const dpadUp = document.getElementById('dpad-up');
     const dpadDown = document.getElementById('dpad-down');
     const dpadLeft = document.getElementById('dpad-left');
     const dpadRight = document.getElementById('dpad-right');
     const btnDpadCenter = document.getElementById('btn-dpad-center');
-
     let dpadTouchId = null;
 
     function updateDpadFromPoint(clientX, clientY) {
       const rect = dpadContainer.getBoundingClientRect();
-      const cx = rect.left + rect.width * 0.5;
-      const cy = rect.top + rect.height * 0.5;
-      const dx = clientX - cx;
-      const dy = clientY - cy;
-      const deadzone = 16;
-
-      input.forward = dy < -deadzone;
-      input.back = dy > deadzone;
-      input.left = dx < -deadzone;
-      input.right = dx > deadzone;
-
+      const dx = clientX - (rect.left + rect.width * 0.5);
+      const dy = clientY - (rect.top + rect.height * 0.5);
+      input.forward = dy < -15;
+      input.back = dy > 15;
+      input.left = dx < -15;
+      input.right = dx > 15;
       dpadUp.classList.toggle('pressed', input.forward);
       dpadDown.classList.toggle('pressed', input.back);
       dpadLeft.classList.toggle('pressed', input.left);
@@ -1641,17 +2208,14 @@
       dpadTouchId = t.identifier;
       updateDpadFromPoint(t.clientX, t.clientY);
     }, { passive: false });
-
     dpadContainer.addEventListener('touchmove', (e) => {
       e.preventDefault();
       for (let i = 0; i < e.changedTouches.length; i++) {
-        const t = e.changedTouches[i];
-        if (t.identifier === dpadTouchId) {
-          updateDpadFromPoint(t.clientX, t.clientY);
+        if (e.changedTouches[i].identifier === dpadTouchId) {
+          updateDpadFromPoint(e.changedTouches[i].clientX, e.changedTouches[i].clientY);
         }
       }
     }, { passive: false });
-
     const endDpadTouch = (e) => {
       for (let i = 0; i < e.changedTouches.length; i++) {
         if (e.changedTouches[i].identifier === dpadTouchId) {
@@ -1662,23 +2226,18 @@
     };
     dpadContainer.addEventListener('touchend', endDpadTouch);
     dpadContainer.addEventListener('touchcancel', endDpadTouch);
+    btnDpadCenter.addEventListener('click', () => { player.boost = !player.boost; syncBoostUI(); });
 
-    // Also allow mouse click on center sprint button
-    btnDpadCenter.addEventListener('click', () => {
-      player.boost = !player.boost;
-      syncBoostUI();
-    });
-
-    // --- Right-Side Creative Flight Buttons (Up, Down, Boost) ---
-    function bindHoldButton(el, onStateChange) {
+    // Right-Side Hold Buttons (Up, Down, Shoot)
+    function bindHoldButton(el, onStateChange, onPress) {
       let activeId = null;
       el.addEventListener('touchstart', (e) => {
         e.preventDefault();
         activeId = e.changedTouches[0].identifier;
         el.classList.add('pressed');
         onStateChange(true);
+        if (onPress) onPress();
       }, { passive: false });
-
       const endFn = (e) => {
         for (let i = 0; i < e.changedTouches.length; i++) {
           if (e.changedTouches[i].identifier === activeId) {
@@ -1690,41 +2249,31 @@
       };
       el.addEventListener('touchend', endFn);
       el.addEventListener('touchcancel', endFn);
-
-      el.addEventListener('mousedown', () => { el.classList.add('pressed'); onStateChange(true); });
+      el.addEventListener('mousedown', () => { el.classList.add('pressed'); onStateChange(true); if (onPress) onPress(); });
       window.addEventListener('mouseup', () => { el.classList.remove('pressed'); onStateChange(false); });
     }
 
     bindHoldButton(document.getElementById('btn-fly-up'), (v) => { input.up = v; });
     bindHoldButton(document.getElementById('btn-fly-down'), (v) => { input.down = v; });
+    bindHoldButton(document.getElementById('btn-shoot'), (v) => { input.shootHold = v; }, () => fireProjectile());
 
     const btnBoost = document.getElementById('btn-boost');
     function syncBoostUI() {
       btnBoost.classList.toggle('active', player.boost);
       btnDpadCenter.classList.toggle('active', player.boost);
     }
-    btnBoost.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      player.boost = !player.boost;
-      syncBoostUI();
-    }, { passive: false });
-    btnBoost.addEventListener('click', () => {
-      player.boost = !player.boost;
-      syncBoostUI();
-    });
+    btnBoost.addEventListener('touchstart', (e) => { e.preventDefault(); player.boost = !player.boost; syncBoostUI(); }, { passive: false });
+    btnBoost.addEventListener('click', () => { player.boost = !player.boost; syncBoostUI(); });
 
-    // --- Top-Right HUD Quick Action Buttons ---
+    // Top-Right Utility Buttons
     const btnFullscreen = document.getElementById('btn-fullscreen');
     const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
     if (isStandalone || !document.documentElement.requestFullscreen) {
       btnFullscreen.style.display = 'none';
     } else {
       btnFullscreen.addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen().catch(() => {});
-        } else {
-          document.exitFullscreen().catch(() => {});
-        }
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
       });
     }
 
@@ -1741,67 +2290,58 @@
       btnGhost.classList.toggle('active', player.ghostMode);
     });
 
-    const btnSplit = document.getElementById('btn-split');
-    btnSplit.addEventListener('click', () => {
-      const target = player.stage === 1 ? nb1000 : nb1000000;
-      target.reveal();
-      target.toggleSplit();
+    document.getElementById('btn-split').addEventListener('click', () => {
+      const lvl = levels[player.currentLevelIdx];
+      if (lvl) { lvl.reveal(); lvl.toggleSplit(); }
     });
 
-    document.getElementById('btn-tp-1k').addEventListener('click', () => {
-      player.pos.set(0, 14, 14);
-      player.vel.set(0, 0, 0);
-      player.yaw = 0;
-      player.pitch = 0;
-      player.stage = 1;
-      nb1000.isSplit = false;
-      nb1000.entered = false;
-      nb1000.exited = false;
-      showBanner('NUMBERBLOCK 1,000', 'Fly forward to split all 1,000 cubes!');
+    document.getElementById('btn-levels').addEventListener('click', () => {
+      document.getElementById('levels-modal').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-levels').addEventListener('click', () => {
+      document.getElementById('levels-modal').classList.add('hidden');
     });
 
-    document.getElementById('btn-tp-1m').addEventListener('click', () => {
-      nb1000000.reveal();
-      nb1000000.isSplit = false;
-      nb1000000.entered = false;
-      nb1000000.exited = false;
-      player.pos.set(0, 52, -118);
-      player.vel.set(0, 0, 0);
-      player.yaw = 0;
-      player.pitch = 0;
-      player.stage = 2;
-      showBanner('NUMBERBLOCK 1,000,000', 'Colossal mega-cube ahead! Use Boost (⚡)!');
+    document.getElementById('btn-play-again').addEventListener('click', () => {
+      document.getElementById('victory-modal').classList.add('hidden');
+      player.score = 0;
+      player.balloonsPopped = 0;
+      jumpToLevel(0);
+    });
+    document.getElementById('btn-free-fly').addEventListener('click', () => {
+      document.getElementById('victory-modal').classList.add('hidden');
     });
 
-    // Start Screen Play Button
-    const startOverlay = document.getElementById('start-overlay');
     let gameStarted = false;
     document.getElementById('btn-play').addEventListener('click', () => {
       gameStarted = true;
-      startOverlay.classList.add('hidden');
+      document.getElementById('start-overlay').classList.add('hidden');
       sound.init();
-      showBanner('NUMBERBLOCK 1,000', 'Fly forward to split the 10×10×10 cube!', 3800);
+      showBanner('LEVEL 1 • NUMBERBLOCK 1', 'Fly close to break it into a 3D cube maze!');
     });
 
     // =========================================================================
-    // 7. MAIN GAME LOOP (PHYSICS, STAGE PROGRESSION & RENDER)
+    // 9. MAIN GAME LOOP (PHYSICS, 10-LEVEL PROGRESSION, BALLOONS & RENDER)
     // =========================================================================
     const clock = new THREE.Clock();
     const forwardVec = new THREE.Vector3();
     const rightVec = new THREE.Vector3();
+    const aimDir = new THREE.Vector3();
+    const toBalloon = new THREE.Vector3();
 
     function updatePlayer(dt) {
       if (!gameStarted) {
-        // Gentle scenic hover before pressing Play
         const t = performance.now() * 0.0006;
-        camera.position.set(Math.sin(t) * 4, 15 + Math.cos(t * 1.3) * 1.2, 16);
-        camera.lookAt(0, 14, -48);
+        camera.position.set(Math.sin(t) * 4, 19 + Math.cos(t * 1.3) * 1.2, 12);
+        camera.lookAt(levels[0].targetPos);
         return;
       }
 
-      const maxSpeed = player.boost ? 48 : 22;
-      const accel = player.boost ? 95 : 55;
-      const damping = 5.5;
+      if (input.shootHold) fireProjectile();
+
+      const maxSpeed = player.boost ? 52 : 25;
+      const accel = player.boost ? 105 : 60;
+      const damping = 5.4;
 
       forwardVec.set(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
       rightVec.set(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
@@ -1811,42 +2351,32 @@
       if (input.back)    { moveX -= forwardVec.x; moveZ -= forwardVec.z; }
       if (input.right)   { moveX += rightVec.x;   moveZ += rightVec.z; }
       if (input.left)    { moveX -= rightVec.x;   moveZ -= rightVec.z; }
-      if (input.up)      { moveY += 1; }
-      if (input.down)    { moveY -= 1; }
+      if (input.up)      moveY += 1;
+      if (input.down)    moveY -= 1;
 
       const hLen = Math.hypot(moveX, moveZ);
-      if (hLen > 0.001) {
-        moveX /= hLen;
-        moveZ /= hLen;
-      }
+      if (hLen > 0.001) { moveX /= hLen; moveZ /= hLen; }
 
       player.vel.x += moveX * accel * dt;
       player.vel.y += moveY * accel * 0.85 * dt;
       player.vel.z += moveZ * accel * dt;
 
-      // Smooth Creative-mode inertia damping
-      const dampFactor = Math.exp(-damping * dt);
-      player.vel.multiplyScalar(dampFactor);
-
-      // Clamp speed
-      if (player.vel.length() > maxSpeed) {
-        player.vel.setLength(maxSpeed);
-      }
+      player.vel.multiplyScalar(Math.exp(-damping * dt));
+      if (player.vel.length() > maxSpeed) player.vel.setLength(maxSpeed);
 
       player.pos.addScaledVector(player.vel, dt);
 
-      // Keep above terrain / river floor
-      const groundH = Math.max(0, getTerrainHeight(player.pos.x, player.pos.z)) * BLOCK_SIZE + 2.2;
+      const groundH = Math.max(0, getTerrainHeight(player.pos.x, player.pos.z)) * BLOCK_SIZE + 2.4;
       if (player.pos.y < groundH) {
         player.pos.y = groundH;
         if (player.vel.y < 0) player.vel.y = 0;
       }
-      if (player.pos.y > 165) player.pos.y = 165;
+      if (player.pos.y > 175) player.pos.y = 175;
 
-      // Soft sliding collision with Numberblock cubes (unless Ghost Mode is ON)
       if (!player.ghostMode) {
-        nb1000.resolveCollision(player.pos);
-        nb1000000.resolveCollision(player.pos);
+        for (let i = 0; i < levels.length; i++) {
+          levels[i].resolveCollision(player.pos);
+        }
       }
 
       camera.position.copy(player.pos);
@@ -1854,82 +2384,149 @@
       camera.rotation.x = player.pitch;
     }
 
-    function updateStagesAndHUD() {
-      // --- Stage 1: Numberblock 1,000 ---
-      const dist1k = player.pos.distanceTo(nb1000.currentPos);
-      if (!nb1000.isSplit && dist1k < nb1000.triggerDist) {
-        nb1000.triggerSplit(true);
-        showBanner('SPLITTING 1,000!', 'Weave through the 1,000 floating red cubes!');
-      }
+    function updateBalloonsAndCombat(dt, elapsed) {
+      // Crosshair target lock check
+      aimDir.set(0, 0, -1).applyQuaternion(camera.quaternion).normalize();
+      let isAimedAtBalloon = false;
 
-      const half1k = nb1000.getHalfExtent();
-      if (!nb1000.entered && Math.abs(player.pos.z - nb1000.currentPos.z) < half1k && Math.abs(player.pos.x) < half1k) {
-        nb1000.entered = true;
-        sound.playChime(false);
-      }
-      if (nb1000.entered && !nb1000.exited && player.pos.z < nb1000.currentPos.z - half1k - 2) {
-        nb1000.exited = true;
-        player.stage = 2;
-        nb1000000.reveal();
-        sound.playChime(true);
-        showBanner('1,000 COMPLETE!', 'Look ahead — Numberblock 1,000,000 is rising!', 4200);
-      }
+      for (let i = balloons.length - 1; i >= 0; i--) {
+        const b = balloons[i];
+        b.group.position.y = b.baseY + Math.sin(elapsed * 2.2 + b.phase) * 1.6;
+        b.group.position.x += b.driftX * dt;
+        if (Math.abs(b.group.position.x) > 36) b.driftX *= -1;
+        b.group.rotation.y = Math.sin(elapsed * 1.1 + b.phase) * 0.35;
 
-      // --- Stage 2: Numberblock 1,000,000 ---
-      if (nb1000000.isRevealed) {
-        const dist1m = player.pos.distanceTo(nb1000000.currentPos);
-        if (!nb1000000.isSplit && dist1m < nb1000000.triggerDist) {
-          nb1000000.triggerSplit(true);
-          showBanner('SPLITTING 1,000,000!', 'Fly through the colossal red cube matrix!');
-        }
-
-        const half1m = nb1000000.getHalfExtent();
-        if (!nb1000000.entered && Math.abs(player.pos.z - nb1000000.currentPos.z) < half1m && Math.abs(player.pos.x) < half1m) {
-          nb1000000.entered = true;
-          sound.playChime(false);
-        }
-        if (nb1000000.entered && !nb1000000.exited && player.pos.z < nb1000000.currentPos.z - half1m - 4) {
-          nb1000000.exited = true;
-          player.stage = 3;
-          sound.playFanfare();
-          showBanner('🎉 YOU FLEW THROUGH 1,000,000!', 'Free-Fly unlocked! Use TP buttons to fly again!', 5500);
+        toBalloon.subVectors(b.group.position, camera.position);
+        const dist = toBalloon.length();
+        if (dist < 140) {
+          toBalloon.normalize();
+          if (toBalloon.dot(aimDir) > 0.985) isAimedAtBalloon = true;
         }
       }
+      crosshairEl.classList.toggle('locked', isAimedAtBalloon);
 
-      // Update HUD text
-      const speedVal = Math.round(player.vel.length());
-      hudAlt.textContent = Math.round(player.pos.y);
-      hudSpd.textContent = speedVal;
+      // Update projectiles & hit detection
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        const p = projectiles[i];
+        p.life -= dt;
+        p.mesh.position.addScaledVector(p.vel, dt);
+        p.mesh.rotation.x += dt * 10;
+        p.mesh.rotation.y += dt * 10;
 
-      if (player.stage === 1) {
-        hudStageLabel.textContent = 'STAGE 1 • 10×10×10';
-        hudStageTitle.textContent = 'Numberblock 1,000';
-        hudDist.textContent = Math.max(0, Math.round(dist1k - nb1000.getHalfExtent())) + 'm';
-      } else if (player.stage === 2) {
-        hudStageLabel.textContent = 'STAGE 2 • COLOSSAL';
-        hudStageTitle.textContent = 'Numberblock 1,000,000';
-        const d1m = player.pos.distanceTo(nb1000000.currentPos);
-        hudDist.textContent = Math.max(0, Math.round(d1m - nb1000000.getHalfExtent())) + 'm';
+        let hit = false;
+        for (let j = balloons.length - 1; j >= 0; j--) {
+          const b = balloons[j];
+          if (p.mesh.position.distanceTo(b.group.position) < b.radius + 1.1) {
+            hit = true;
+            sound.playPop();
+            spawnConfettiBurst(b.group.position, b.color, 18);
+            showFloatingScore(b.group.position, '+100');
+            player.score += 100;
+            player.balloonsPopped += 1;
+            scene.remove(b.group);
+            balloons.splice(j, 1);
+            break;
+          }
+        }
+
+        if (hit || p.life <= 0) {
+          scene.remove(p.mesh);
+          projectiles.splice(i, 1);
+        }
+      }
+
+      // Update confetti particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.life -= dt;
+        pt.vel.y -= 28 * dt;
+        pt.mesh.position.addScaledVector(pt.vel, dt);
+        pt.mesh.rotation.x += dt * 7;
+        pt.mesh.rotation.y += dt * 7;
+        pt.mesh.scale.setScalar(Math.max(0.01, pt.life));
+        if (pt.life <= 0) {
+          scene.remove(pt.mesh);
+          particles.splice(i, 1);
+        }
+      }
+    }
+
+    function updateLevelsAndHUD() {
+      const lvl = levels[player.currentLevelIdx];
+      if (lvl && !player.allCleared) {
+        const dist = player.pos.distanceTo(lvl.currentPos);
+        const { hx, hz } = lvl.getHalfExtents();
+
+        if (!lvl.isSplit && dist < lvl.triggerDist) {
+          lvl.triggerSplit(true);
+          showBanner(`BREAKING NUMBERBLOCK ${lvl.levelNum}!`, 'Fly right through the 3D cube grid!');
+        }
+
+        if (lvl.isSplit && !lvl.entered && Math.abs(player.pos.z - lvl.currentPos.z) < hz + 2 && Math.abs(player.pos.x - lvl.currentPos.x) < hx + 6) {
+          lvl.entered = true;
+        }
+
+        if (lvl.isSplit && !lvl.cleared && player.pos.z < lvl.currentPos.z - hz - 4) {
+          lvl.cleared = true;
+          player.score += 500;
+          sound.playChime();
+          spawnBalloonWave(lvl.currentPos.z - hz - 8, lvl.currentPos.y);
+
+          if (player.currentLevelIdx < levels.length - 1) {
+            player.currentLevelIdx++;
+            const nextLvl = levels[player.currentLevelIdx];
+            nextLvl.reveal();
+            showBanner(
+              `LEVEL ${lvl.levelNum} CLEAR!`,
+              `Pop the balloon blocks or fly to Numberblock ${nextLvl.levelNum}!`,
+              true,
+              4200
+            );
+          } else {
+            player.allCleared = true;
+            sound.playFanfare();
+            spawnConfettiBurst(player.pos.clone().add(new THREE.Vector3(0, 4, -14)), '#fde047', 40);
+            document.getElementById('vic-score').textContent = player.score;
+            document.getElementById('vic-balloons').textContent = player.balloonsPopped;
+            setTimeout(() => document.getElementById('victory-modal').classList.remove('hidden'), 1400);
+          }
+        }
+
+        // HUD Updates
+        hudLevelLabel.textContent = `LVL ${lvl.levelNum}/10 • #${lvl.levelNum}`;
+        hudStageTitle.textContent = lvl.cfg.name;
+        hudDist.textContent = Math.max(0, Math.round(dist - hz)) + 'm';
+        if (!lvl.isSplit) {
+          hudObjective.textContent = `Fly close to Numberblock ${lvl.levelNum}!`;
+        } else {
+          hudObjective.textContent = `Fly through the #${lvl.levelNum} cube grid!`;
+        }
       } else {
-        hudStageLabel.textContent = 'COMPLETE • FREE FLY';
-        hudStageTitle.textContent = 'Minecraft Valley';
+        hudLevelLabel.textContent = 'ALL 10 CLEAR!';
+        hudStageTitle.textContent = 'Free-Fly Valley';
         hudDist.textContent = '∞';
+        hudObjective.textContent = 'Pop balloons or pick any level!';
       }
+
+      hudScore.textContent = player.score;
+      hudBalloons.textContent = player.balloonsPopped;
     }
 
     function animate() {
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.elapsedTime;
 
       updatePlayer(dt);
-      nb1000.update(dt);
-      nb1000000.update(dt);
-      updateStagesAndHUD();
+      for (let i = 0; i < levels.length; i++) {
+        levels[i].update(dt);
+      }
+      updateBalloonsAndCombat(dt, elapsed);
+      updateLevelsAndHUD();
 
       renderer.render(scene, camera);
     }
 
-    // Responsive resize handling (including iPhone portrait/landscape rotation)
     function handleViewportResize() {
       const w = window.innerWidth;
       const h = window.innerHeight;
